@@ -144,7 +144,7 @@ class MetrolistWidgetManager(
         lastWidgetState = state
         lastControls = controls
         if (songId != null) {
-            WidgetStateStore.save(context, state)
+            WidgetStateStore.save(state)
         }
         renderPlaybackWidgets(persistArtwork = songId != null)
         try {
@@ -158,7 +158,10 @@ class MetrolistWidgetManager(
         refreshProgressDemand()
     }
 
-    private suspend fun renderPlaybackWidgets(persistArtwork: Boolean = false) =
+    private suspend fun renderPlaybackWidgets(
+        persistArtwork: Boolean = false,
+        preferPersistedArtwork: Boolean = false,
+    ) =
         withContext(Dispatchers.IO) {
             val (title, artist, artworkUri, _, isLiked, duration, currentPosition) = lastWidgetState
             val controls = lastControls
@@ -166,12 +169,20 @@ class MetrolistWidgetManager(
             val musicWidgetIds = appWidgetManager.getAppWidgetIds(ComponentName(context, MusicWidgetReceiver::class.java))
             val expressiveWidgetIds = appWidgetManager.getAppWidgetIds(ComponentName(context, ExpressiveWidgetReceiver::class.java))
             val turntableWidgetIds = appWidgetManager.getAppWidgetIds(ComponentName(context, TurntableWidgetReceiver::class.java))
+            val playlistWidgetIds = appWidgetManager.getAppWidgetIds(ComponentName(context, PlaylistWidgetReceiver::class.java))
             musicWidgetViews.keys.retainAll(musicWidgetIds.toSet())
-            if (musicWidgetIds.isNotEmpty() || expressiveWidgetIds.isNotEmpty() || turntableWidgetIds.isNotEmpty()) {
-                val albumArt = getCachedAlbumArt(artworkUri)
-                if (persistArtwork && artworkUri != null && albumArt != null) {
-                    WidgetStateStore.saveArtwork(context, artworkUri, albumArt)
+            val hasPlaybackWidgets =
+                musicWidgetIds.isNotEmpty() || expressiveWidgetIds.isNotEmpty() || turntableWidgetIds.isNotEmpty()
+            val albumArt =
+                if (hasPlaybackWidgets || (persistArtwork && playlistWidgetIds.isNotEmpty())) {
+                    getCachedAlbumArt(artworkUri, preferPersisted = preferPersistedArtwork)
+                } else {
+                    null
                 }
+            if (persistArtwork && artworkUri != null && albumArt != null) {
+                WidgetStateStore.saveArtwork(context, artworkUri, albumArt)
+            }
+            if (hasPlaybackWidgets) {
                 val schemes = resolveSchemesForArtwork(albumArt)
                 progressBuckets.clear()
                 musicWidgetIds.forEach { widgetId ->
@@ -244,7 +255,7 @@ class MetrolistWidgetManager(
                 lastWidgetState = restoredOrIdleWidgetState()
                 lastControls = WidgetControls(canPlayPause = true)
                 publishedPlayback = null
-                renderPlaybackWidgets()
+                renderPlaybackWidgets(preferPersistedArtwork = true)
                 playlistWidgetManager.updateIdleWidgets()
             }
             refreshProgressDemand()
@@ -267,7 +278,7 @@ class MetrolistWidgetManager(
             withContext(Dispatchers.IO) {
                 val appWidgetManager = getAppWidgetManager() ?: return@withContext
                 val state = restoredOrIdleWidgetState()
-                val albumArt = getCachedAlbumArt(state.artworkUri)
+                val albumArt = getCachedAlbumArt(state.artworkUri, preferPersisted = true)
                 val schemes = resolveSchemesForArtwork(albumArt)
                 val pillArt = getCachedPillArtwork(albumArt)
                 appWidgetIds.forEach { widgetId ->
@@ -290,7 +301,7 @@ class MetrolistWidgetManager(
         state: WidgetState,
     ) {
         val appWidgetManager = getAppWidgetManager() ?: return
-        val albumArt = getCachedAlbumArt(state.artworkUri)
+        val albumArt = getCachedAlbumArt(state.artworkUri, preferPersisted = true)
         val schemes = resolveSchemesForArtwork(albumArt)
         appWidgetIds.forEach { widgetId ->
             val snapshot =
@@ -324,7 +335,7 @@ class MetrolistWidgetManager(
         state: WidgetState,
     ) {
         val appWidgetManager = getAppWidgetManager() ?: return
-        val albumArt = getCachedAlbumArt(state.artworkUri)
+        val albumArt = getCachedAlbumArt(state.artworkUri, preferPersisted = true)
         val schemes = resolveSchemesForArtwork(albumArt)
         val artwork = getCachedCookie12Art(albumArt)
         appWidgetIds.forEach { widgetId ->
@@ -365,7 +376,7 @@ class MetrolistWidgetManager(
         }
 
     private fun restoredOrIdleWidgetState(): WidgetState =
-        WidgetStateStore.load(context)
+        WidgetStateStore.load()
             ?: WidgetState(
                 title = context.getString(R.string.not_playing),
                 artist = context.getString(R.string.tap_to_play),
@@ -940,9 +951,19 @@ class MetrolistWidgetManager(
         return views
     }
 
-    private suspend fun getCachedAlbumArt(artworkUri: String?): Bitmap? {
+    private suspend fun getCachedAlbumArt(
+        artworkUri: String?,
+        preferPersisted: Boolean = false,
+    ): Bitmap? {
         if (artworkUri != null && artworkUri == cachedArtworkUri && cachedAlbumArt != null) return cachedAlbumArt
-        val albumArt = artworkUri?.let { loadAlbumArt(it, 300) ?: WidgetStateStore.loadArtworkBitmap(context, it) }
+        val albumArt =
+            artworkUri?.let { uri ->
+                if (preferPersisted) {
+                    WidgetStateStore.loadArtworkBitmap(context, uri) ?: loadAlbumArt(uri, 300)
+                } else {
+                    loadAlbumArt(uri, 300) ?: WidgetStateStore.loadArtworkBitmap(context, uri)
+                }
+            }
         cachedArtworkUri = artworkUri
         cachedAlbumArt = albumArt
         cachedCookie12Art = null

@@ -8,45 +8,51 @@ package com.metrolist.android.widget
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import androidx.core.content.edit
 import androidx.core.graphics.scale
+import com.metrolist.shared.settings.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 import timber.log.Timber
 import java.io.File
 import java.io.FileOutputStream
+import java.security.MessageDigest
 
-private const val PREFS_NAME = "widget_last_state"
-private const val KEY_HAS_STATE = "has_state"
-private const val KEY_TITLE = "title"
-private const val KEY_ARTIST = "artist"
-private const val KEY_ARTWORK_URI = "artwork_uri"
-private const val KEY_IS_LIKED = "is_liked"
-private const val KEY_DURATION = "duration"
-private const val KEY_CURRENT_POSITION = "current_position"
-private const val KEY_SAVED_ARTWORK_URI = "saved_artwork_uri"
-private const val ARTWORK_FILE_NAME = "widget_last_artwork.png"
-private const val ARTWORK_TEMP_FILE_NAME = "widget_last_artwork.png.tmp"
+private const val ARTWORK_DIR_NAME = "widget_artwork"
+private const val ARTWORK_FILE_PREFIX = "artwork_"
+private const val ARTWORK_FILE_SUFFIX = ".png"
+private const val ARTWORK_TEMP_SUFFIX = ".tmp"
 private const val MAX_ARTWORK_DIMENSION_PX = 544
+
+@Serializable
+private data class PersistedWidgetState(
+    val title: String,
+    val artist: String,
+    val artworkUri: String? = null,
+    val isLiked: Boolean = false,
+    val duration: Long = 0L,
+    val currentPosition: Long = 0L,
+)
 
 internal object WidgetStateStore {
     private val artworkLock = Any()
+    private val json = Json { ignoreUnknownKeys = true }
 
-    fun save(
-        context: Context,
-        state: WidgetState,
-    ) {
+    fun save(state: WidgetState) {
         if (state.title.isBlank()) return
-        val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        prefs.edit {
-            putBoolean(KEY_HAS_STATE, true)
-            putString(KEY_TITLE, state.title)
-            putString(KEY_ARTIST, state.artist)
-            putString(KEY_ARTWORK_URI, state.artworkUri)
-            putBoolean(KEY_IS_LIKED, state.isLiked)
-            putLong(KEY_DURATION, state.duration.coerceAtLeast(0L))
-            putLong(KEY_CURRENT_POSITION, state.currentPosition.coerceAtLeast(0L))
-        }
+        Settings.shared.androidWidgetLastStateJson =
+            json.encodeToString(
+                PersistedWidgetState.serializer(),
+                PersistedWidgetState(
+                    title = state.title,
+                    artist = state.artist,
+                    artworkUri = state.artworkUri,
+                    isLiked = state.isLiked,
+                    duration = state.duration.coerceAtLeast(0L),
+                    currentPosition = state.currentPosition.coerceAtLeast(0L),
+                ),
+            )
     }
 
     suspend fun saveArtwork(
@@ -54,22 +60,25 @@ internal object WidgetStateStore {
         artworkUri: String?,
         bitmap: Bitmap?,
     ) = withContext(Dispatchers.IO) {
-        val appContext = context.applicationContext
-        val prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val artworkDir = File(context.applicationContext.filesDir, ARTWORK_DIR_NAME)
         synchronized(artworkLock) {
-            val targetFile = File(appContext.filesDir, ARTWORK_FILE_NAME)
             if (artworkUri == null) {
-                if (prefs.getString(KEY_SAVED_ARTWORK_URI, null) != null || targetFile.exists()) {
-                    targetFile.delete()
-                    prefs.edit { remove(KEY_SAVED_ARTWORK_URI) }
-                }
+                deleteArtworkFiles(artworkDir, keepFileName = null)
                 return@synchronized
             }
             if (bitmap == null) return@synchronized
-            val savedUri = prefs.getString(KEY_SAVED_ARTWORK_URI, null)
-            if (savedUri == artworkUri && targetFile.exists()) return@synchronized
+            val targetName = artworkFileName(artworkUri)
+            val targetFile = File(artworkDir, targetName)
+            if (targetFile.exists()) {
+                deleteArtworkFiles(artworkDir, keepFileName = targetName)
+                return@synchronized
+            }
+            if (!artworkDir.exists() && !artworkDir.mkdirs()) {
+                Timber.w("Failed to create widget artwork directory")
+                return@synchronized
+            }
 
-            val tempFile = File(appContext.filesDir, ARTWORK_TEMP_FILE_NAME)
+            val tempFile = File(artworkDir, "$targetName$ARTWORK_TEMP_SUFFIX")
             val scaledBitmap = downscaleIfNeeded(bitmap)
             try {
                 FileOutputStream(tempFile).use { stream ->
@@ -80,16 +89,17 @@ internal object WidgetStateStore {
                     }
                     stream.flush()
                 }
-                if (tempFile.renameTo(targetFile)) {
-                    prefs.edit { putString(KEY_SAVED_ARTWORK_URI, artworkUri) }
+                val moved =
+                    tempFile.renameTo(targetFile) ||
+                        run {
+                            targetFile.delete()
+                            tempFile.renameTo(targetFile)
+                        }
+                if (moved) {
+                    deleteArtworkFiles(artworkDir, keepFileName = targetName)
                 } else {
-                    targetFile.delete()
-                    if (tempFile.renameTo(targetFile)) {
-                        prefs.edit { putString(KEY_SAVED_ARTWORK_URI, artworkUri) }
-                    } else {
-                        Timber.w("Failed to move widget artwork temp file into place")
-                        tempFile.delete()
-                    }
+                    Timber.w("Failed to move widget artwork temp file into place")
+                    tempFile.delete()
                 }
             } catch (error: Exception) {
                 Timber.w(error, "Failed to persist widget artwork")
@@ -102,19 +112,25 @@ internal object WidgetStateStore {
         }
     }
 
-    fun load(context: Context): WidgetState? {
-        val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        if (!prefs.getBoolean(KEY_HAS_STATE, false)) return null
-        val title = prefs.getString(KEY_TITLE, null)?.takeIf { it.isNotBlank() } ?: return null
-        val artist = prefs.getString(KEY_ARTIST, null).orEmpty()
+    fun load(): WidgetState? {
+        val raw = Settings.shared.androidWidgetLastStateJson
+        if (raw.isBlank()) return null
+        val persisted =
+            try {
+                json.decodeFromString(PersistedWidgetState.serializer(), raw)
+            } catch (error: Exception) {
+                Timber.w(error, "Failed to decode persisted widget state")
+                return null
+            }
+        val title = persisted.title.takeIf { it.isNotBlank() } ?: return null
         return WidgetState(
             title = title,
-            artist = artist,
-            artworkUri = prefs.getString(KEY_ARTWORK_URI, null),
+            artist = persisted.artist,
+            artworkUri = persisted.artworkUri,
             isPlaying = false,
-            isLiked = prefs.getBoolean(KEY_IS_LIKED, false),
-            duration = prefs.getLong(KEY_DURATION, 0L).coerceAtLeast(0L),
-            currentPosition = prefs.getLong(KEY_CURRENT_POSITION, 0L).coerceAtLeast(0L),
+            isLiked = persisted.isLiked,
+            duration = persisted.duration.coerceAtLeast(0L),
+            currentPosition = persisted.currentPosition.coerceAtLeast(0L),
         )
     }
 
@@ -123,17 +139,33 @@ internal object WidgetStateStore {
         artworkUri: String?,
     ): Bitmap? {
         if (artworkUri == null) return null
-        val appContext = context.applicationContext
-        val prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        if (prefs.getString(KEY_SAVED_ARTWORK_URI, null) != artworkUri) return null
+        val artworkDir = File(context.applicationContext.filesDir, ARTWORK_DIR_NAME)
+        val targetName = artworkFileName(artworkUri)
         return synchronized(artworkLock) {
-            val file = File(appContext.filesDir, ARTWORK_FILE_NAME)
+            val file = File(artworkDir, targetName)
             if (!file.exists()) return@synchronized null
             try {
                 BitmapFactory.decodeFile(file.absolutePath)
             } catch (error: Exception) {
                 Timber.w(error, "Failed to decode persisted widget artwork")
                 null
+            }
+        }
+    }
+
+    private fun artworkFileName(artworkUri: String): String {
+        val digest = MessageDigest.getInstance("SHA-256").digest(artworkUri.toByteArray(Charsets.UTF_8))
+        val hex = digest.joinToString(separator = "") { "%02x".format(it) }
+        return "$ARTWORK_FILE_PREFIX$hex$ARTWORK_FILE_SUFFIX"
+    }
+
+    private fun deleteArtworkFiles(
+        artworkDir: File,
+        keepFileName: String?,
+    ) {
+        artworkDir.listFiles()?.forEach { file ->
+            if (file.name != keepFileName) {
+                file.delete()
             }
         }
     }
