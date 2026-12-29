@@ -126,15 +126,29 @@ class PlaylistWidgetManager(
     }
 
     suspend fun updateIdleWidgets() {
-        updateWidgets(
-            title = context.getString(R.string.not_playing),
-            artist = context.getString(R.string.choose_something_below),
-            artworkUri = null,
-            isPlaying = false,
-            isLiked = false,
-            duration = 0,
-            currentPosition = 0,
-        )
+        val restored = withContext(Dispatchers.IO) { WidgetStateStore.load(context) }
+        if (restored != null) {
+            updateWidgets(
+                title = restored.title,
+                artist = restored.artist,
+                artworkUri = restored.artworkUri,
+                isPlaying = false,
+                isLiked = restored.isLiked,
+                duration = restored.duration,
+                currentPosition = restored.currentPosition,
+                controls = WidgetControls(canPlayPause = true),
+            )
+        } else {
+            updateWidgets(
+                title = context.getString(R.string.not_playing),
+                artist = context.getString(R.string.choose_something_below),
+                artworkUri = null,
+                isPlaying = false,
+                isLiked = false,
+                duration = 0,
+                currentPosition = 0,
+            )
+        }
     }
 
     internal suspend fun updateWidgets(
@@ -505,7 +519,7 @@ class PlaylistWidgetManager(
             return null
         }
         if (artworkUri != cachedArtworkUri) {
-            val loaded = loadBitmap(artworkUri, 240)
+            val loaded = loadBitmap(artworkUri, 240) ?: WidgetStateStore.loadArtworkBitmap(context, artworkUri)
             cachedAlbumArt = loaded
             cachedCookieAlbumArt = null
             cachedCookieSource = null
