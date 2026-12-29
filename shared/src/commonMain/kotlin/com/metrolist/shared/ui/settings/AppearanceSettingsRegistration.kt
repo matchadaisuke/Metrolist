@@ -756,9 +756,16 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 }
                 if (selectedPlayerType == PlayerType.MODERN) {
                     switch(
+                        id = "compactPlayerControls",
+                        title = stringResource(Res.string.compact_player_controls),
+                        description = stringResource(Res.string.compact_player_controls_description),
+                        checked = settings.compactPlayerControls,
+                    ) { settings.compactPlayerControls = it }
+                    switch(
                         id = "roundedPlayButton",
                         title = stringResource(Res.string.use_rounded_rect_play_button),
                         checked = settings.useRoundedRectPlayButton,
+                        enabled = !settings.compactPlayerControls,
                     ) { settings.useRoundedRectPlayButton = it }
                 }
                 switch(
