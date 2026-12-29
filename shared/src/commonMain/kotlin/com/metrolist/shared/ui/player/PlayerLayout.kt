@@ -660,7 +660,7 @@ internal fun TabletPlayerContent(
                                             sideButtonColor = playerAccentContentColor(),
                                             modifier = Modifier.fillMaxWidth(),
                                         )
-                                    } else if (Settings.shared.compactPlayerControls) {
+                                    } else if (Settings.shared.compactPlayerControls && !isTv) {
                                         CompactPlayerTransportControls(
                                             isPlaying = isPlaying,
                                             isLoading = isPlaybackLoading && LocalPlayerContentActive.current,

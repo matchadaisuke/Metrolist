@@ -756,8 +756,8 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     ) { settings.immersivePlayer = it }
                 }
                 if (selectedPlayerType == PlayerType.MODERN) {
-                    val compactControlsSupported = host.platform != SettingsPlatform.DESKTOP
                     val isTv = LocalIsTv.current
+                    val compactControlsSupported = host.platform != SettingsPlatform.DESKTOP && !isTv
                     if (compactControlsSupported) {
                         switch(
                             id = "compactPlayerControls",
@@ -770,7 +770,7 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         id = "roundedPlayButton",
                         title = stringResource(Res.string.use_rounded_rect_play_button),
                         checked = settings.useRoundedRectPlayButton,
-                        enabled = !compactControlsSupported || isTv || !settings.compactPlayerControls,
+                        enabled = !compactControlsSupported || !settings.compactPlayerControls,
                     ) { settings.useRoundedRectPlayButton = it }
                 }
                 switch(

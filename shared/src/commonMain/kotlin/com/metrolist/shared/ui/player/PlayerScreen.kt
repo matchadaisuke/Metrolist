@@ -3409,7 +3409,7 @@ fun PlayerScreen(
                                                 }
 
                                                 PlayerType.MODERN -> {
-                                                    if (Settings.shared.compactPlayerControls) {
+                                                    if (Settings.shared.compactPlayerControls && !isTv) {
                                                         CompactPlayerTransportControls(
                                                             isPlaying = isPlaying,
                                                             isLoading = isPlayerLoading && contentActive,
