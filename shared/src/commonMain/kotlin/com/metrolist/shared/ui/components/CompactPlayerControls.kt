@@ -16,7 +16,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -40,6 +41,7 @@ import com.metrolist.shared.generated.resources.next
 import com.metrolist.shared.generated.resources.pause
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.previous
+import com.metrolist.shared.generated.resources.unlike
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
@@ -69,7 +71,7 @@ fun CompactPlayerTransportControls(
     likedTint: Color = MaterialTheme.colorScheme.error,
     playPauseFocusRequester: FocusRequester? = null,
 ) {
-    val likeDesc = stringResource(Res.string.action_like)
+    val likeDesc = stringResource(if (isLiked) Res.string.unlike else Res.string.action_like)
     val previousDesc = stringResource(Res.string.previous)
     val nextDesc = stringResource(Res.string.next)
     val playPauseDesc = stringResource(if (isPlaying) Res.string.pause else Res.string.play)
@@ -90,14 +92,19 @@ fun CompactPlayerTransportControls(
             horizontalArrangement = Arrangement.Absolute.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(
-                onClick = onToggleLike,
+            IconToggleButton(
+                checked = isLiked,
+                onCheckedChange = { onToggleLike() },
+                colors =
+                    IconButtonDefaults.iconToggleButtonColors(
+                        contentColor = iconTint,
+                        checkedContentColor = likedTint,
+                    ),
                 modifier = Modifier.size(sideSize),
             ) {
                 Icon(
                     imageVector = if (isLiked) MetrolistIcons.Filled.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
                     contentDescription = likeDesc,
-                    tint = if (isLiked) likedTint else iconTint,
                     modifier = Modifier.size(actionIconSize),
                 )
             }
