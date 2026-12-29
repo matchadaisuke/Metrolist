@@ -169,12 +169,11 @@ class MetrolistWidgetManager(
             val musicWidgetIds = appWidgetManager.getAppWidgetIds(ComponentName(context, MusicWidgetReceiver::class.java))
             val expressiveWidgetIds = appWidgetManager.getAppWidgetIds(ComponentName(context, ExpressiveWidgetReceiver::class.java))
             val turntableWidgetIds = appWidgetManager.getAppWidgetIds(ComponentName(context, TurntableWidgetReceiver::class.java))
-            val playlistWidgetIds = appWidgetManager.getAppWidgetIds(ComponentName(context, PlaylistWidgetReceiver::class.java))
             musicWidgetViews.keys.retainAll(musicWidgetIds.toSet())
             val hasPlaybackWidgets =
                 musicWidgetIds.isNotEmpty() || expressiveWidgetIds.isNotEmpty() || turntableWidgetIds.isNotEmpty()
             val albumArt =
-                if (hasPlaybackWidgets || (persistArtwork && playlistWidgetIds.isNotEmpty())) {
+                if (hasPlaybackWidgets || persistArtwork) {
                     getCachedAlbumArt(artworkUri, preferPersisted = preferPersistedArtwork)
                 } else {
                     null
@@ -321,6 +320,12 @@ class MetrolistWidgetManager(
             }
         }
     }
+
+    suspend fun updateIdlePlaylistWidgets() =
+        updateMutex.withLock {
+            if (MusicService.isRunning) return@withLock
+            playlistWidgetManager.updateIdleWidgets()
+        }
 
     suspend fun updateIdleTurntableWidgets(appWidgetIds: IntArray) =
         updateMutex.withLock {
