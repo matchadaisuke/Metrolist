@@ -1218,7 +1218,7 @@ fun PlayerScreen(
     val addToPlaylist = platform.rememberPlaylistAdder()
     val addDisplayedSongToPlaylist: () -> Unit = {
         val song = playerConnection?.currentSong?.value
-        if (displaysPlayingSong && song != null) addToPlaylist(listOf(song))
+        if (displaysPlayingSong && song != null && song.id == currentSong?.id) addToPlaylist(listOf(song))
     }
     val isReconnecting by playerConnection?.isReconnecting?.collectWhilePlayerActive(isPlayerContentVisible && isScreenVisible)
         ?: remember { mutableStateOf(false) }

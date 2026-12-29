@@ -5,10 +5,10 @@
 
 package com.metrolist.shared.ui.components
 
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -40,6 +40,7 @@ import com.metrolist.shared.generated.resources.next
 import com.metrolist.shared.generated.resources.pause
 import com.metrolist.shared.generated.resources.play
 import com.metrolist.shared.generated.resources.previous
+import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 
@@ -47,7 +48,7 @@ import org.jetbrains.compose.resources.stringResource
  * Compact 5-button transport row:
  * Like (24dp) · Previous (28dp) · Play/Pause circle (64dp / 32dp icon) · Next (28dp) · Add to playlist (24dp).
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalFoundationApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun CompactPlayerTransportControls(
     isPlaying: Boolean,
@@ -73,115 +74,123 @@ fun CompactPlayerTransportControls(
     val nextDesc = stringResource(Res.string.next)
     val playPauseDesc = stringResource(if (isPlaying) Res.string.pause else Res.string.play)
     val addToPlaylistDesc = stringResource(Res.string.add_to_playlist)
+    val haptics = rememberMetrolistHaptics()
 
-    Row(
-        modifier = modifier.fillMaxWidth().height(64.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IconButton(
-            onClick = onToggleLike,
-            modifier = Modifier.size(48.dp),
-        ) {
-            Icon(
-                imageVector = if (isLiked) MetrolistIcons.Filled.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
-                contentDescription = likeDesc,
-                tint = if (isLiked) likedTint else iconTint,
-                modifier = Modifier.size(24.dp),
-            )
-        }
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val availableWidth = if (constraints.hasBoundedWidth) maxWidth else 256.dp
+        val scale = (availableWidth.value / 256f).coerceIn(0.5f, 1f)
+        val playSize = 64.dp * scale
+        val sideSize = ((availableWidth - playSize) / 4).coerceIn(28.dp, 48.dp)
+        val playIconSize = 32.dp * scale
+        val skipIconSize = 28.dp * scale
+        val actionIconSize = 24.dp * scale
 
-        Box(
-            modifier =
-                Modifier
-                    .size(48.dp)
-                    .clip(CircleShape)
-                    .combinedClickable(
-                        enabled = onSkipPrevious != null,
-                        onClick = { onSkipPrevious?.invoke() },
-                        onLongClick = onLongSkipPrevious,
-                    )
-                    .alpha(if (onSkipPrevious != null) 1f else 0.38f)
-                    .semantics {
-                        role = Role.Button
-                        contentDescription = previousDesc
-                    },
-            contentAlignment = Alignment.Center,
+        Row(
+            modifier = Modifier.fillMaxWidth().height(playSize),
+            horizontalArrangement = Arrangement.Absolute.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                imageVector = MetrolistIcons.Rounded.SkipPrevious,
-                contentDescription = null,
-                tint = iconTint,
-                modifier = Modifier.size(28.dp),
-            )
-        }
+            IconButton(
+                onClick = onToggleLike,
+                modifier = Modifier.size(sideSize),
+            ) {
+                Icon(
+                    imageVector = if (isLiked) MetrolistIcons.Filled.Favorite else MetrolistIcons.Outlined.FavoriteBorder,
+                    contentDescription = likeDesc,
+                    tint = if (isLiked) likedTint else iconTint,
+                    modifier = Modifier.size(actionIconSize),
+                )
+            }
 
-        Surface(
-            onClick = onTogglePlay,
-            shape = CircleShape,
-            color = playContainerColor,
-            contentColor = playContentColor,
-            modifier =
-                Modifier
-                    .size(64.dp)
-                    .let { if (playPauseFocusRequester != null) it.focusRequester(playPauseFocusRequester) else it }
-                    .semantics {
-                        contentDescription = playPauseDesc
-                    },
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                if (isLoading && showLoadingIndicator) {
-                    LoadingIndicator(
-                        modifier = Modifier.size(32.dp),
-                        color = playContentColor,
-                    )
-                } else {
-                    Icon(
-                        imageVector = if (isPlaying) MetrolistIcons.Rounded.Pause else MetrolistIcons.Rounded.PlayArrow,
-                        contentDescription = null,
-                        tint = playContentColor,
-                        modifier = Modifier.size(32.dp),
-                    )
+            Box(
+                modifier =
+                    Modifier
+                        .size(sideSize)
+                        .clip(CircleShape)
+                        .episodeLongPress(onSkipPrevious != null, forward = false, action = onLongSkipPrevious)
+                        .clickable(enabled = onSkipPrevious != null) { onSkipPrevious?.invoke() }
+                        .alpha(if (onSkipPrevious != null) 1f else 0.38f)
+                        .semantics {
+                            role = Role.Button
+                            contentDescription = previousDesc
+                        },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = MetrolistIcons.Rounded.SkipPrevious,
+                    contentDescription = null,
+                    tint = iconTint,
+                    modifier = Modifier.size(skipIconSize),
+                )
+            }
+
+            Surface(
+                onClick = {
+                    haptics.toggle(!isPlaying)
+                    onTogglePlay()
+                },
+                shape = CircleShape,
+                color = playContainerColor,
+                contentColor = playContentColor,
+                modifier =
+                    Modifier
+                        .size(playSize)
+                        .let { if (playPauseFocusRequester != null) it.focusRequester(playPauseFocusRequester) else it }
+                        .semantics {
+                            contentDescription = playPauseDesc
+                        },
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    if (isLoading && showLoadingIndicator) {
+                        LoadingIndicator(
+                            modifier = Modifier.size(playIconSize),
+                            color = playContentColor,
+                        )
+                    } else {
+                        Icon(
+                            imageVector = if (isPlaying) MetrolistIcons.Rounded.Pause else MetrolistIcons.Rounded.PlayArrow,
+                            contentDescription = null,
+                            tint = playContentColor,
+                            modifier = Modifier.size(playIconSize),
+                        )
+                    }
                 }
             }
-        }
 
-        Box(
-            modifier =
-                Modifier
-                    .size(48.dp)
-                    .clip(CircleShape)
-                    .combinedClickable(
-                        enabled = onSkipNext != null,
-                        onClick = { onSkipNext?.invoke() },
-                        onLongClick = onLongSkipNext,
-                    )
-                    .alpha(if (onSkipNext != null) 1f else 0.38f)
-                    .semantics {
-                        role = Role.Button
-                        contentDescription = nextDesc
-                    },
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = MetrolistIcons.Rounded.SkipNext,
-                contentDescription = null,
-                tint = iconTint,
-                modifier = Modifier.size(28.dp),
-            )
-        }
+            Box(
+                modifier =
+                    Modifier
+                        .size(sideSize)
+                        .clip(CircleShape)
+                        .episodeLongPress(onSkipNext != null, forward = true, action = onLongSkipNext)
+                        .clickable(enabled = onSkipNext != null) { onSkipNext?.invoke() }
+                        .alpha(if (onSkipNext != null) 1f else 0.38f)
+                        .semantics {
+                            role = Role.Button
+                            contentDescription = nextDesc
+                        },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = MetrolistIcons.Rounded.SkipNext,
+                    contentDescription = null,
+                    tint = iconTint,
+                    modifier = Modifier.size(skipIconSize),
+                )
+            }
 
-        IconButton(
-            onClick = { onAddToPlaylist?.invoke() },
-            enabled = onAddToPlaylist != null,
-            modifier = Modifier.size(48.dp).alpha(if (onAddToPlaylist != null) 1f else 0.38f),
-        ) {
-            Icon(
-                imageVector = MetrolistIcons.Outlined.AddCircle,
-                contentDescription = addToPlaylistDesc,
-                tint = iconTint,
-                modifier = Modifier.size(24.dp),
-            )
+            IconButton(
+                onClick = { onAddToPlaylist?.invoke() },
+                enabled = onAddToPlaylist != null,
+                modifier = Modifier.size(sideSize).alpha(if (onAddToPlaylist != null) 1f else 0.38f),
+            ) {
+                Icon(
+                    imageVector = MetrolistIcons.Outlined.AddCircle,
+                    contentDescription = addToPlaylistDesc,
+                    tint = iconTint,
+                    modifier = Modifier.size(actionIconSize),
+                )
+            }
         }
     }
 }

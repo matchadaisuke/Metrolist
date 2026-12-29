@@ -969,6 +969,7 @@ private fun LandscapePlayerCastButton(
 private val LandscapeRightPaneStartGap = 24.dp
 private val LandscapeRightPaneEndGap = 32.dp
 private val LandscapeOverlayTransportWidth = 160.dp
+private val LandscapeOverlayCompactTransportWidth = 224.dp
 private const val LANDSCAPE_CHROME_TIMEOUT_MS = 15_000L
 
 /** Hides neighboring landscape artwork; keep padding below the 32.dp pane gap. */
@@ -1253,29 +1254,63 @@ internal fun LandscapePlayerContent(
                 )
                 if (!isListenTogetherGuest && controlsVisible) {
                     Spacer(Modifier.height(8.dp))
-                    PlayerPrimaryControls(
-                        isPlaying = isPlaying,
-                        isLoading = isPlaybackLoading && LocalPlayerContentActive.current,
-                        playText = stringResource(Res.string.play),
-                        pauseText = stringResource(Res.string.pause),
-                        onSkipPrevious = {
-                            hapticManager.perform(HapticEvent.PRESS)
-                            viewModel.previous()
-                        },
-                        onTogglePlay = viewModel::togglePlayPause,
-                        onSkipNext = {
-                            hapticManager.perform(HapticEvent.PRESS)
-                            viewModel.next()
-                        },
-                        onLongSkipPrevious = viewModel::previousTrack,
-                        onLongSkipNext = viewModel::nextTrack,
-                        showLabels = false,
-                        sideButtonContainerColor = Color.Transparent,
-                        sideButtonContentColor = Color.White,
-                        useRoundedRect = Settings.shared.useRoundedRectPlayButton,
-                        buttonHeight = 40.dp,
-                        modifier = Modifier.width(LandscapeOverlayTransportWidth),
-                    )
+                    if (Settings.shared.compactPlayerControls && !isTv && !isClassic && !isVintage) {
+                        CompactPlayerTransportControls(
+                            isPlaying = isPlaying,
+                            isLoading = isPlaybackLoading && LocalPlayerContentActive.current,
+                            isLiked = isLiked,
+                            onToggleLike = {
+                                hapticManager.toggle(!isLiked)
+                                onToggleLike()
+                            },
+                            onSkipPrevious = {
+                                hapticManager.perform(HapticEvent.PRESS)
+                                viewModel.previous()
+                            },
+                            onTogglePlay = viewModel::togglePlayPause,
+                            onSkipNext = {
+                                hapticManager.perform(HapticEvent.PRESS)
+                                viewModel.next()
+                            },
+                            onAddToPlaylist =
+                                onAddToPlaylist?.let { action ->
+                                    {
+                                        hapticManager.perform(HapticEvent.PRESS)
+                                        action()
+                                    }
+                                },
+                            onLongSkipPrevious = viewModel::previousTrack,
+                            onLongSkipNext = viewModel::nextTrack,
+                            iconTint = Color.White,
+                            playContainerColor = playerAccentContainerColor(),
+                            playContentColor = playerOnAccentContentColor(),
+                            modifier = Modifier.width(LandscapeOverlayCompactTransportWidth),
+                        )
+                    } else {
+                        PlayerPrimaryControls(
+                            isPlaying = isPlaying,
+                            isLoading = isPlaybackLoading && LocalPlayerContentActive.current,
+                            playText = stringResource(Res.string.play),
+                            pauseText = stringResource(Res.string.pause),
+                            onSkipPrevious = {
+                                hapticManager.perform(HapticEvent.PRESS)
+                                viewModel.previous()
+                            },
+                            onTogglePlay = viewModel::togglePlayPause,
+                            onSkipNext = {
+                                hapticManager.perform(HapticEvent.PRESS)
+                                viewModel.next()
+                            },
+                            onLongSkipPrevious = viewModel::previousTrack,
+                            onLongSkipNext = viewModel::nextTrack,
+                            showLabels = false,
+                            sideButtonContainerColor = Color.Transparent,
+                            sideButtonContentColor = Color.White,
+                            useRoundedRect = Settings.shared.useRoundedRectPlayButton,
+                            buttonHeight = 40.dp,
+                            modifier = Modifier.width(LandscapeOverlayTransportWidth),
+                        )
+                    }
                 }
             }
         }
