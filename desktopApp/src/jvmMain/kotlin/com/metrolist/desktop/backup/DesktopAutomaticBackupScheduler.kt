@@ -42,8 +42,8 @@ object DesktopAutomaticBackupScheduler {
                 previousJob?.join()
                 while (true) {
                     snapshotFlow { settings.credentialsPending }.first { !it }
+                    val directory = backupDirectory()
                     if (pruningPending) {
-                        val directory = File(XdgUtils.getXdgDataHome(), "metrolist/automatic-backups")
                         val pruneResult = withContext(Dispatchers.IO) { runCatching { pruneBackups(directory) } }
                         pruningPending = pruneResult.isFailure
                         if (pruneResult.isFailure) {
@@ -55,7 +55,6 @@ object DesktopAutomaticBackupScheduler {
                     }
                     val now = System.currentTimeMillis()
                     if (isAutoBackupDue(settings.autoBackupLastSuccessEpochMillis, now, frequency)) {
-                        val directory = File(XdgUtils.getXdgDataHome(), "metrolist/automatic-backups")
                         val destination = File(directory, "${defaultBackupFilename(BACKUP_FILENAME_PREFIX)}.zip")
                         val result =
                             withContext(Dispatchers.IO + NonCancellable) {
@@ -93,26 +92,49 @@ object DesktopAutomaticBackupScheduler {
             }
     }
 
-    fun listBackups(): List<File> =
-        File(XdgUtils.getXdgDataHome(), "metrolist/automatic-backups")
-            .listFiles { file -> file.isFile && file.extension == "zip" }
-            .orEmpty()
-            .sortedByDescending(File::lastModified)
+    fun listBackups(): List<File> {
+        val customDirectory = Settings.shared.autoBackupDirectory
+        val directory = backupDirectory()
+        if (customDirectory.isBlank() && !directory.exists()) return emptyList()
+        check(directory.isDirectory) { "Automatic backup directory is unavailable" }
+        val files =
+            checkNotNull(directory.listFiles { file -> isOwnedBackupZip(file) }) {
+                "Could not list automatic backup directory"
+            }
+        return files.sortedByDescending(File::lastModified)
+    }
+
+    private fun backupDirectory(): File {
+        val settings = Settings.shared
+        return if (settings.autoBackupDirectory.isNotBlank()) {
+            File(settings.autoBackupDirectory)
+        } else {
+            File(XdgUtils.getXdgDataHome(), "metrolist/automatic-backups")
+        }
+    }
 
     private fun pruneBackups(directory: File) =
         DesktopBackupRestoreManager.backupLock.withLock {
+            val staleBeforeMillis = System.currentTimeMillis() - STALE_TEMP_AGE_MILLIS
             directory
-                .listFiles { file -> file.isFile && (file.extension == "tmp" || file.name.endsWith(".tmp")) }
+                .listFiles { file -> isOwnedTempFile(file) && file.lastModified() in 1L..staleBeforeMillis }
                 ?.forEach { it.delete() }
             directory
-                .listFiles { file -> file.isFile && file.extension == "zip" }
+                .listFiles { file -> isOwnedBackupZip(file) }
                 .orEmpty()
                 .sortedByDescending(File::lastModified)
                 .drop(MAX_RETAINED_BACKUPS)
                 .forEach { check(it.delete()) { "Could not remove expired automatic backup" } }
         }
 
+    private fun isOwnedBackupZip(file: File): Boolean =
+        file.isFile && file.name.startsWith("$BACKUP_FILENAME_PREFIX-") && file.extension == "zip"
+
+    private fun isOwnedTempFile(file: File): Boolean =
+        file.isFile && file.name.startsWith(".$BACKUP_FILENAME_PREFIX-") && file.name.endsWith(".tmp")
+
     private const val BACKUP_FILENAME_PREFIX = "metrolist-backup"
     private const val FAILURE_RETRY_MILLIS = 5 * 60 * 1_000L
     private const val MAX_RETAINED_BACKUPS = 10
+    private const val STALE_TEMP_AGE_MILLIS = 60 * 60 * 1_000L
 }

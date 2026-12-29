@@ -53,6 +53,7 @@ import com.metrolist.shared.constants.AudioOffloadFailedBuildKey
 import com.metrolist.shared.constants.AudioOutputDeviceKey
 import com.metrolist.shared.constants.AudioOutputDeviceNameKey
 import com.metrolist.shared.constants.AudioTrackPlaybackParamsKey
+import com.metrolist.shared.constants.AutoBackupDirectoryKey
 import com.metrolist.shared.constants.AutoBackupEnabledKey
 import com.metrolist.shared.constants.AutoBackupFrequencyKey
 import com.metrolist.shared.constants.AutoBackupLastSuccessEpochKey
@@ -371,6 +372,7 @@ class Settings(
     var autoBackupEnabled by preference(AutoBackupEnabledKey, false)
     var autoBackupFrequency by preference(AutoBackupFrequencyKey, AutoBackupFrequency.WEEKLY.name)
     var autoBackupLastSuccessEpochMillis by preference(AutoBackupLastSuccessEpochKey, 0L)
+    var autoBackupDirectory by preference(AutoBackupDirectoryKey, "")
 
     var artistNameAliasesJson by preference(ArtistNameAliasesJsonKey, "{}")
     var playbackClientStatsJson by preference(PlaybackClientStatsJsonKey, "{}")
@@ -1734,6 +1736,7 @@ class Settings(
                     AutoBackupEnabledKey,
                     AutoBackupFrequencyKey,
                     AutoBackupLastSuccessEpochKey,
+                    AutoBackupDirectoryKey,
                 )
         private val backupExcludedKeys = nonPortableKeys - backupCredentialKeys
         private const val PORTABLE_SETTINGS_VERSION = 1
