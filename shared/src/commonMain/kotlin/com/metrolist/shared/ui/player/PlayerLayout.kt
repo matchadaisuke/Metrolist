@@ -158,6 +158,7 @@ import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.PlayerType
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.LocalIsTv
+import com.metrolist.shared.ui.components.CompactPlayerTransportControls
 import com.metrolist.shared.ui.components.CrossfadeArtwork
 import com.metrolist.shared.ui.components.PlayerConnectedButtonGroup
 import com.metrolist.shared.ui.components.PlayerGroupToggleButton
@@ -248,6 +249,7 @@ internal fun TabletPlayerContent(
     onShareSong: () -> Unit,
     onAltShareSong: ((onCopied: () -> Unit) -> Unit)? = null,
     onToggleLike: () -> Unit,
+    onAddToPlaylist: (() -> Unit)? = null,
     isListenTogetherGuest: Boolean,
     artworkSwipeEnabled: Boolean,
     artworkSwipeSensitivity: Float,
@@ -658,6 +660,34 @@ internal fun TabletPlayerContent(
                                             sideButtonColor = playerAccentContentColor(),
                                             modifier = Modifier.fillMaxWidth(),
                                         )
+                                    } else if (Settings.shared.compactPlayerControls && !isTv) {
+                                        CompactPlayerTransportControls(
+                                            isPlaying = isPlaying,
+                                            isLoading = isPlaybackLoading && LocalPlayerContentActive.current,
+                                            showLoadingIndicator = !(showVideoButton && isVideoModeResolving),
+                                            isLiked = isLiked,
+                                            onToggleLike = {
+                                                hapticManager.toggle(!isLiked)
+                                                onToggleLike()
+                                            },
+                                            onSkipPrevious = transport::skipPrevious,
+                                            onTogglePlay = transport::togglePlay,
+                                            onSkipNext = transport::skipNext,
+                                            onAddToPlaylist =
+                                                onAddToPlaylist?.let { action ->
+                                                    {
+                                                        hapticManager.perform(HapticEvent.PRESS)
+                                                        action()
+                                                    }
+                                                },
+                                            onLongSkipPrevious = transport::skipToPreviousTrack,
+                                            onLongSkipNext = transport::skipToNextTrack,
+                                            iconTint = textBackgroundColor,
+                                            playContainerColor = playerAccentContainerColor(),
+                                            playContentColor = playerOnAccentContentColor(),
+                                            playPauseFocusRequester = playPauseFocusRequester,
+                                            modifier = Modifier.fillMaxWidth(),
+                                        )
                                     } else {
                                         PlayerPrimaryControls(
                                             isPlaying = isPlaying,
@@ -939,6 +969,7 @@ private fun LandscapePlayerCastButton(
 private val LandscapeRightPaneStartGap = 24.dp
 private val LandscapeRightPaneEndGap = 32.dp
 private val LandscapeOverlayTransportWidth = 160.dp
+private val LandscapeOverlayCompactTransportWidth = 224.dp
 private const val LANDSCAPE_CHROME_TIMEOUT_MS = 15_000L
 
 /** Hides neighboring landscape artwork; keep padding below the 32.dp pane gap. */
@@ -978,6 +1009,7 @@ internal fun LandscapePlayerContent(
     onShareSong: () -> Unit,
     onAltShareSong: ((onCopied: () -> Unit) -> Unit)? = null,
     onToggleLike: () -> Unit,
+    onAddToPlaylist: (() -> Unit)? = null,
     isListenTogetherGuest: Boolean,
     artworkSwipeEnabled: Boolean,
     artworkSwipeSensitivity: Float,
@@ -1222,29 +1254,63 @@ internal fun LandscapePlayerContent(
                 )
                 if (!isListenTogetherGuest && controlsVisible) {
                     Spacer(Modifier.height(8.dp))
-                    PlayerPrimaryControls(
-                        isPlaying = isPlaying,
-                        isLoading = isPlaybackLoading && LocalPlayerContentActive.current,
-                        playText = stringResource(Res.string.play),
-                        pauseText = stringResource(Res.string.pause),
-                        onSkipPrevious = {
-                            hapticManager.perform(HapticEvent.PRESS)
-                            viewModel.previous()
-                        },
-                        onTogglePlay = viewModel::togglePlayPause,
-                        onSkipNext = {
-                            hapticManager.perform(HapticEvent.PRESS)
-                            viewModel.next()
-                        },
-                        onLongSkipPrevious = viewModel::previousTrack,
-                        onLongSkipNext = viewModel::nextTrack,
-                        showLabels = false,
-                        sideButtonContainerColor = Color.Transparent,
-                        sideButtonContentColor = Color.White,
-                        useRoundedRect = Settings.shared.useRoundedRectPlayButton,
-                        buttonHeight = 40.dp,
-                        modifier = Modifier.width(LandscapeOverlayTransportWidth),
-                    )
+                    if (Settings.shared.compactPlayerControls && !isTv && !isClassic && !isVintage) {
+                        CompactPlayerTransportControls(
+                            isPlaying = isPlaying,
+                            isLoading = isPlaybackLoading && LocalPlayerContentActive.current,
+                            isLiked = isLiked,
+                            onToggleLike = {
+                                hapticManager.toggle(!isLiked)
+                                onToggleLike()
+                            },
+                            onSkipPrevious = {
+                                hapticManager.perform(HapticEvent.PRESS)
+                                viewModel.previous()
+                            },
+                            onTogglePlay = viewModel::togglePlayPause,
+                            onSkipNext = {
+                                hapticManager.perform(HapticEvent.PRESS)
+                                viewModel.next()
+                            },
+                            onAddToPlaylist =
+                                onAddToPlaylist?.let { action ->
+                                    {
+                                        hapticManager.perform(HapticEvent.PRESS)
+                                        action()
+                                    }
+                                },
+                            onLongSkipPrevious = viewModel::previousTrack,
+                            onLongSkipNext = viewModel::nextTrack,
+                            iconTint = Color.White,
+                            playContainerColor = playerAccentContainerColor(),
+                            playContentColor = playerOnAccentContentColor(),
+                            modifier = Modifier.width(LandscapeOverlayCompactTransportWidth),
+                        )
+                    } else {
+                        PlayerPrimaryControls(
+                            isPlaying = isPlaying,
+                            isLoading = isPlaybackLoading && LocalPlayerContentActive.current,
+                            playText = stringResource(Res.string.play),
+                            pauseText = stringResource(Res.string.pause),
+                            onSkipPrevious = {
+                                hapticManager.perform(HapticEvent.PRESS)
+                                viewModel.previous()
+                            },
+                            onTogglePlay = viewModel::togglePlayPause,
+                            onSkipNext = {
+                                hapticManager.perform(HapticEvent.PRESS)
+                                viewModel.next()
+                            },
+                            onLongSkipPrevious = viewModel::previousTrack,
+                            onLongSkipNext = viewModel::nextTrack,
+                            showLabels = false,
+                            sideButtonContainerColor = Color.Transparent,
+                            sideButtonContentColor = Color.White,
+                            useRoundedRect = Settings.shared.useRoundedRectPlayButton,
+                            buttonHeight = 40.dp,
+                            modifier = Modifier.width(LandscapeOverlayTransportWidth),
+                        )
+                    }
                 }
             }
         }
@@ -1902,27 +1968,57 @@ internal fun LandscapePlayerContent(
                                         }
 
                                         else -> {
-                                            PlayerPrimaryControls(
-                                                isPlaying = isPlaying,
-                                                isLoading = isPlaybackLoading && LocalPlayerContentActive.current,
-                                                showLoadingIndicator = !(showTopVideoSwitch && isVideoModeResolving),
-                                                playText = stringResource(Res.string.play),
-                                                pauseText = stringResource(Res.string.pause),
-                                                onSkipPrevious = transport::skipPrevious,
-                                                onTogglePlay = transport::togglePlay,
-                                                onSkipNext = transport::skipNext,
-                                                onLongSkipPrevious = transport::skipToPreviousTrack,
-                                                onLongSkipNext = transport::skipToNextTrack,
-                                                showLabels = true,
-                                                sideButtonContainerColor =
-                                                    if (isTv) MaterialTheme.colorScheme.secondaryContainer else sideButtonContainerColor,
-                                                sideButtonContentColor =
-                                                    if (isTv) MaterialTheme.colorScheme.onSecondaryContainer else sideButtonContentColor,
-                                                useRoundedRect = Settings.shared.useRoundedRectPlayButton,
-                                                modifier = Modifier.fillMaxWidth(),
-                                                buttonHeight = primaryControlSize,
-                                                playPauseFocusRequester = playPauseFocusRequester,
-                                            )
+                                            if (Settings.shared.compactPlayerControls && !isTv) {
+                                                CompactPlayerTransportControls(
+                                                    isPlaying = isPlaying,
+                                                    isLoading = isPlaybackLoading && LocalPlayerContentActive.current,
+                                                    showLoadingIndicator = !(showTopVideoSwitch && isVideoModeResolving),
+                                                    isLiked = isLiked,
+                                                    onToggleLike = {
+                                                        hapticManager.toggle(!isLiked)
+                                                        onToggleLike()
+                                                    },
+                                                    onSkipPrevious = transport::skipPrevious,
+                                                    onTogglePlay = transport::togglePlay,
+                                                    onSkipNext = transport::skipNext,
+                                                    onAddToPlaylist =
+                                                        onAddToPlaylist?.let { action ->
+                                                            {
+                                                                hapticManager.perform(HapticEvent.PRESS)
+                                                                action()
+                                                            }
+                                                        },
+                                                    onLongSkipPrevious = transport::skipToPreviousTrack,
+                                                    onLongSkipNext = transport::skipToNextTrack,
+                                                    iconTint = textBackgroundColor,
+                                                    playContainerColor = playerAccentContainerColor(),
+                                                    playContentColor = playerOnAccentContentColor(),
+                                                    playPauseFocusRequester = playPauseFocusRequester,
+                                                    modifier = Modifier.fillMaxWidth(),
+                                                )
+                                            } else {
+                                                PlayerPrimaryControls(
+                                                    isPlaying = isPlaying,
+                                                    isLoading = isPlaybackLoading && LocalPlayerContentActive.current,
+                                                    showLoadingIndicator = !(showTopVideoSwitch && isVideoModeResolving),
+                                                    playText = stringResource(Res.string.play),
+                                                    pauseText = stringResource(Res.string.pause),
+                                                    onSkipPrevious = transport::skipPrevious,
+                                                    onTogglePlay = transport::togglePlay,
+                                                    onSkipNext = transport::skipNext,
+                                                    onLongSkipPrevious = transport::skipToPreviousTrack,
+                                                    onLongSkipNext = transport::skipToNextTrack,
+                                                    showLabels = true,
+                                                    sideButtonContainerColor =
+                                                        if (isTv) MaterialTheme.colorScheme.secondaryContainer else sideButtonContainerColor,
+                                                    sideButtonContentColor =
+                                                        if (isTv) MaterialTheme.colorScheme.onSecondaryContainer else sideButtonContentColor,
+                                                    useRoundedRect = Settings.shared.useRoundedRectPlayButton,
+                                                    modifier = Modifier.fillMaxWidth(),
+                                                    buttonHeight = primaryControlSize,
+                                                    playPauseFocusRequester = playPauseFocusRequester,
+                                                )
+                                            }
                                         }
                                     }
                                 }

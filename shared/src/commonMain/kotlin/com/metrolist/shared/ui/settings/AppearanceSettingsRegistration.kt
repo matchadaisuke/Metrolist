@@ -37,6 +37,7 @@ import com.metrolist.shared.settings.desktopDefaultOpenTabs
 import com.metrolist.shared.settings.isDesktopMac
 import com.metrolist.shared.settings.normalizeDefaultOpenTab
 import com.metrolist.shared.settings.updateDefaultOpenTab
+import com.metrolist.shared.ui.LocalIsTv
 import com.metrolist.shared.ui.icons.MetrolistIcons
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -755,10 +756,21 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     ) { settings.immersivePlayer = it }
                 }
                 if (selectedPlayerType == PlayerType.MODERN) {
+                    val isTv = LocalIsTv.current
+                    val compactControlsSupported = host.platform != SettingsPlatform.DESKTOP && !isTv
+                    if (compactControlsSupported) {
+                        switch(
+                            id = "compactPlayerControls",
+                            title = stringResource(Res.string.compact_player_controls),
+                            description = stringResource(Res.string.compact_player_controls_description),
+                            checked = settings.compactPlayerControls,
+                        ) { settings.compactPlayerControls = it }
+                    }
                     switch(
                         id = "roundedPlayButton",
                         title = stringResource(Res.string.use_rounded_rect_play_button),
                         checked = settings.useRoundedRectPlayButton,
+                        enabled = !compactControlsSupported || !settings.compactPlayerControls,
                     ) { settings.useRoundedRectPlayButton = it }
                 }
                 switch(

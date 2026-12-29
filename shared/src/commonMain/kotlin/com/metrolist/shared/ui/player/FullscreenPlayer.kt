@@ -500,7 +500,9 @@ private fun FullscreenControlsOverlay(
                             onLongSkipNext = onLongSkipNext,
                             buttonHeight = 56.dp,
                             showLabels = true,
-                            useRoundedRect = Settings.shared.useRoundedRectPlayButton,
+                            useRoundedRect =
+                                Settings.shared.useRoundedRectPlayButton &&
+                                    (!Settings.shared.compactPlayerControls || isTv),
                             playPauseFocusRequester = if (isTv) playPauseFocusRequester else null,
                         )
                     }

@@ -224,6 +224,7 @@ import com.metrolist.shared.ui.components.BlurredArtworkBackground
 import com.metrolist.shared.ui.components.BottomSheet
 import com.metrolist.shared.ui.components.BottomSheetState
 import com.metrolist.shared.ui.components.COLLAPSED_ANCHOR
+import com.metrolist.shared.ui.components.CompactPlayerTransportControls
 import com.metrolist.shared.ui.components.CrossfadeArtwork
 import com.metrolist.shared.ui.components.LiquidBackground
 import com.metrolist.shared.ui.components.LoadingScreen
@@ -1214,6 +1215,11 @@ fun PlayerScreen(
 
     val platform = LocalPlayerPlatform.current
     val playerConnection = LocalPlayerSession.current
+    val addToPlaylist = platform.rememberPlaylistAdder()
+    val addDisplayedSongToPlaylist: () -> Unit = {
+        val song = playerConnection?.currentSong?.value
+        if (displaysPlayingSong && song != null && song.id == currentSong?.id) addToPlaylist(listOf(song))
+    }
     val isReconnecting by playerConnection?.isReconnecting?.collectWhilePlayerActive(isPlayerContentVisible && isScreenVisible)
         ?: remember { mutableStateOf(false) }
     val isPlaybackLoading by playerConnection?.isPlaybackLoading?.collectWhilePlayerActive(isPlayerContentVisible && isScreenVisible)
@@ -2238,6 +2244,7 @@ fun PlayerScreen(
                                     onShareSong = { shareDisplayedSong() },
                                     onAltShareSong = copyDisplayedSongLink,
                                     onToggleLike = toggleDisplayedLike,
+                                    onAddToPlaylist = addDisplayedSongToPlaylist,
                                     isListenTogetherGuest = isListenTogetherGuest,
                                     artworkSwipeEnabled = artworkSwipeEnabled,
                                     artworkSwipeSensitivity = Settings.shared.swipeSensitivity,
@@ -2290,6 +2297,7 @@ fun PlayerScreen(
                                     onShareSong = { shareDisplayedSong() },
                                     onAltShareSong = copyDisplayedSongLink,
                                     onToggleLike = toggleDisplayedLike,
+                                    onAddToPlaylist = addDisplayedSongToPlaylist,
                                     isListenTogetherGuest = isListenTogetherGuest,
                                     artworkSwipeEnabled = artworkSwipeEnabled,
                                     artworkSwipeSensitivity = Settings.shared.swipeSensitivity,
@@ -3401,25 +3409,52 @@ fun PlayerScreen(
                                                 }
 
                                                 PlayerType.MODERN -> {
-                                                    PlayerPrimaryControls(
-                                                        isPlaying = isPlaying,
-                                                        isLoading = isPlayerLoading && contentActive,
-                                                        showLoadingIndicator = !hasVisibleVideoTransitionIndicator,
-                                                        playText = stringResource(Res.string.play),
-                                                        pauseText = stringResource(Res.string.pause),
-                                                        onSkipPrevious = transport::skipPrevious,
-                                                        onTogglePlay = transport::togglePlay,
-                                                        onSkipNext = transport::skipNext,
-                                                        onLongSkipPrevious = transport::skipToPreviousTrack,
-                                                        onLongSkipNext = transport::skipToNextTrack,
-                                                        showLabels = true,
-                                                        sideButtonContainerColor = sideButtonContainerColor,
-                                                        sideButtonContentColor = sideButtonContentColor,
-                                                        useRoundedRect = Settings.shared.useRoundedRectPlayButton,
-                                                        modifier = Modifier.fillMaxWidth(),
-                                                        buttonHeight = primaryControlSize,
-                                                        playPauseFocusRequester = playPauseFocusRequester,
-                                                    )
+                                                    if (Settings.shared.compactPlayerControls && !isTv) {
+                                                        CompactPlayerTransportControls(
+                                                            isPlaying = isPlaying,
+                                                            isLoading = isPlayerLoading && contentActive,
+                                                            showLoadingIndicator = !hasVisibleVideoTransitionIndicator,
+                                                            isLiked = isLiked,
+                                                            onToggleLike = {
+                                                                hapticManager.toggle(!isLiked)
+                                                                toggleDisplayedLike()
+                                                            },
+                                                            onSkipPrevious = transport::skipPrevious,
+                                                            onTogglePlay = transport::togglePlay,
+                                                            onSkipNext = transport::skipNext,
+                                                            onAddToPlaylist = {
+                                                                hapticManager.perform(HapticEvent.PRESS)
+                                                                addDisplayedSongToPlaylist()
+                                                            },
+                                                            onLongSkipPrevious = transport::skipToPreviousTrack,
+                                                            onLongSkipNext = transport::skipToNextTrack,
+                                                            iconTint = textBackgroundColor,
+                                                            playContainerColor = playerAccentContainerColor(),
+                                                            playContentColor = playerOnAccentContentColor(),
+                                                            playPauseFocusRequester = playPauseFocusRequester,
+                                                            modifier = Modifier.fillMaxWidth(),
+                                                        )
+                                                    } else {
+                                                        PlayerPrimaryControls(
+                                                            isPlaying = isPlaying,
+                                                            isLoading = isPlayerLoading && contentActive,
+                                                            showLoadingIndicator = !hasVisibleVideoTransitionIndicator,
+                                                            playText = stringResource(Res.string.play),
+                                                            pauseText = stringResource(Res.string.pause),
+                                                            onSkipPrevious = transport::skipPrevious,
+                                                            onTogglePlay = transport::togglePlay,
+                                                            onSkipNext = transport::skipNext,
+                                                            onLongSkipPrevious = transport::skipToPreviousTrack,
+                                                            onLongSkipNext = transport::skipToNextTrack,
+                                                            showLabels = true,
+                                                            sideButtonContainerColor = sideButtonContainerColor,
+                                                            sideButtonContentColor = sideButtonContentColor,
+                                                            useRoundedRect = Settings.shared.useRoundedRectPlayButton,
+                                                            modifier = Modifier.fillMaxWidth(),
+                                                            buttonHeight = primaryControlSize,
+                                                            playPauseFocusRequester = playPauseFocusRequester,
+                                                        )
+                                                    }
                                                 }
                                             }
                                         }
