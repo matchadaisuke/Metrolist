@@ -58,9 +58,9 @@ internal object InstalledWidgetCache {
 
     fun invalidate() {
         synchronized(lock) {
-            generation++
             hasPlaybackWidgets = null
             hasAnyWidgets = null
+            generation++
         }
     }
 

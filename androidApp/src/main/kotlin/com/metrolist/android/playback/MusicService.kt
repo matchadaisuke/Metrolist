@@ -3438,8 +3438,18 @@ class MusicService :
         }
     }
 
+    private suspend fun hasInstalledPlaybackWidgets(): Boolean =
+        widgetManager.hasInstalledPlaybackWidgetsOrNull()
+            ?: withContext(Dispatchers.IO) { widgetManager.hasInstalledPlaybackWidgets() }
+
     private fun updateWidgetsNow() {
-        serviceScope.launch { updateWidgetsSnapshot() }
+        serviceScope.launch {
+            if (!hasInstalledPlaybackWidgets()) return@launch
+            val currentSong = player.currentSong.value
+            val isLiked = currentSong?.let { SongLikeState.isLiked(it.id) } == true
+            val playbackRequested = media3Player?.playWhenReady == true
+            updateWidgetsSnapshot(currentSong, isLiked, playbackRequested)
+        }
     }
 
     private suspend fun updateWidgetsSnapshot(
@@ -3447,10 +3457,7 @@ class MusicService :
         isLiked: Boolean = currentSong?.let { SongLikeState.isLiked(it.id) } == true,
         playbackRequested: Boolean = media3Player?.playWhenReady == true,
     ) {
-        val hasWidgets =
-            widgetManager.hasInstalledPlaybackWidgetsOrNull()
-                ?: withContext(Dispatchers.IO) { widgetManager.hasInstalledPlaybackWidgets() }
-        if (!hasWidgets) return
+        if (!hasInstalledPlaybackWidgets()) return
         val state =
             playbackWidgetState(
                 song = currentSong?.let(SongMetadataState::apply),
