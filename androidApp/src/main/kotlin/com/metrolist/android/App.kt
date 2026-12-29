@@ -59,6 +59,7 @@ import com.metrolist.android.utils.createAppImageLoader
 import com.metrolist.android.utils.isAndroidCrashReportingAvailable
 import com.metrolist.android.utils.isAndroidTv
 import com.metrolist.android.widget.ExpressiveWidgetReceiver
+import com.metrolist.android.widget.InstalledWidgetCache
 import com.metrolist.android.widget.MetrolistWidgetManager
 import com.metrolist.android.widget.MusicWidgetReceiver
 import com.metrolist.android.widget.PlaylistWidgetReceiver
@@ -259,6 +260,7 @@ class App :
     private var widgetThemeObservationStarted = false
 
     private fun refreshWidgetsAfterRestore() {
+        InstalledWidgetCache.invalidate()
         val manager = AppWidgetManager.getInstance(this) ?: return
         listOf(
             MusicWidgetReceiver::class.java,

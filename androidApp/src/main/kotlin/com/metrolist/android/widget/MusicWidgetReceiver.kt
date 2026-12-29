@@ -25,11 +25,22 @@ class MusicWidgetReceiver :
     KoinComponent {
     private val widgetManager: MetrolistWidgetManager by inject()
 
+    override fun onEnabled(context: Context) {
+        super.onEnabled(context)
+        InstalledWidgetCache.invalidate()
+    }
+
+    override fun onDisabled(context: Context) {
+        super.onDisabled(context)
+        InstalledWidgetCache.invalidate()
+    }
+
     override fun onUpdate(
         context: Context,
         appWidgetManager: AppWidgetManager,
         appWidgetIds: IntArray,
     ) {
+        InstalledWidgetCache.invalidate()
         requestWidgetRefresh(context, appWidgetIds)
     }
 
@@ -47,6 +58,7 @@ class MusicWidgetReceiver :
         context: Context,
         appWidgetIds: IntArray,
     ) {
+        InstalledWidgetCache.invalidate()
         requestWidgetRefresh(context, intArrayOf())
     }
 
