@@ -45,12 +45,45 @@ private const val THREE_CONTROLS_MIN_DP = 110
 private const val COMPACT_PILL_HEIGHT_DP = 68
 
 internal object InstalledWidgetCache {
+    private val lock = Any()
+
+    @Volatile var generation: Long = 0L
+        private set
+
     @Volatile var hasPlaybackWidgets: Boolean? = null
+        private set
+
     @Volatile var hasAnyWidgets: Boolean? = null
+        private set
 
     fun invalidate() {
-        hasPlaybackWidgets = null
-        hasAnyWidgets = null
+        synchronized(lock) {
+            generation++
+            hasPlaybackWidgets = null
+            hasAnyWidgets = null
+        }
+    }
+
+    fun storePlaybackWidgets(
+        expectedGeneration: Long,
+        value: Boolean,
+    ) {
+        synchronized(lock) {
+            if (generation == expectedGeneration) {
+                hasPlaybackWidgets = value
+            }
+        }
+    }
+
+    fun storeAnyWidgets(
+        expectedGeneration: Long,
+        value: Boolean,
+    ) {
+        synchronized(lock) {
+            if (generation == expectedGeneration) {
+                hasAnyWidgets = value
+            }
+        }
     }
 }
 
@@ -97,23 +130,25 @@ class MetrolistWidgetManager(
 
     internal fun hasInstalledPlaybackWidgets(): Boolean {
         InstalledWidgetCache.hasPlaybackWidgets?.let { return it }
+        val expectedGeneration = InstalledWidgetCache.generation
         val manager = getAppWidgetManager() ?: return false
         val hasPlayback =
             manager.getAppWidgetIds(ComponentName(context, MusicWidgetReceiver::class.java)).isNotEmpty() ||
                 manager.getAppWidgetIds(ComponentName(context, ExpressiveWidgetReceiver::class.java)).isNotEmpty() ||
                 manager.getAppWidgetIds(ComponentName(context, TurntableWidgetReceiver::class.java)).isNotEmpty() ||
                 manager.getAppWidgetIds(ComponentName(context, PlaylistWidgetReceiver::class.java)).isNotEmpty()
-        InstalledWidgetCache.hasPlaybackWidgets = hasPlayback
+        InstalledWidgetCache.storePlaybackWidgets(expectedGeneration, hasPlayback)
         return hasPlayback
     }
 
     internal fun hasInstalledAnyWidgets(): Boolean {
         InstalledWidgetCache.hasAnyWidgets?.let { return it }
+        val expectedGeneration = InstalledWidgetCache.generation
         val manager = getAppWidgetManager() ?: return false
         val hasAny =
             hasInstalledPlaybackWidgets() ||
                 manager.getAppWidgetIds(ComponentName(context, RecognizerWidgetReceiver::class.java)).isNotEmpty()
-        InstalledWidgetCache.hasAnyWidgets = hasAny
+        InstalledWidgetCache.storeAnyWidgets(expectedGeneration, hasAny)
         return hasAny
     }
 
