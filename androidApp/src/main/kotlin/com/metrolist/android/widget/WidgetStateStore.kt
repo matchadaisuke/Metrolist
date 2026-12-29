@@ -59,14 +59,18 @@ internal object WidgetStateStore {
         context: Context,
         artworkUri: String?,
         bitmap: Bitmap?,
+        onlyIfCurrent: Boolean = false,
     ) = withContext(Dispatchers.IO) {
         val artworkDir = File(context.applicationContext.filesDir, ARTWORK_DIR_NAME)
         synchronized(artworkLock) {
             if (artworkUri == null) {
-                deleteArtworkFiles(artworkDir, keepFileName = null)
+                if (!onlyIfCurrent) {
+                    deleteArtworkFiles(artworkDir, keepFileName = null)
+                }
                 return@synchronized
             }
             if (bitmap == null) return@synchronized
+            if (onlyIfCurrent && load()?.artworkUri != artworkUri) return@synchronized
             val targetName = artworkFileName(artworkUri)
             val targetFile = File(artworkDir, targetName)
             if (targetFile.exists()) {

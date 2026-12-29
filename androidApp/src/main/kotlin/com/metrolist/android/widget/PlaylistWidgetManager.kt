@@ -87,6 +87,7 @@ class PlaylistWidgetManager(
 
     private var lastControls = WidgetControls()
     private var preferPersistedArtwork = false
+    private var stateGeneration = 0L
 
     private val updateMutex = Mutex()
     private val progressBuckets = mutableMapOf<Int, Long>()
@@ -127,6 +128,7 @@ class PlaylistWidgetManager(
     }
 
     suspend fun updateIdleWidgets() {
+        val expectedGeneration = synchronized(this) { stateGeneration }
         val restored = withContext(Dispatchers.IO) { WidgetStateStore.load() }
         if (restored != null) {
             updateWidgets(
@@ -139,6 +141,7 @@ class PlaylistWidgetManager(
                 currentPosition = restored.currentPosition,
                 controls = WidgetControls(canPlayPause = true),
                 preferPersistedArtwork = true,
+                expectedGeneration = expectedGeneration,
             )
         } else {
             updateWidgets(
@@ -149,6 +152,7 @@ class PlaylistWidgetManager(
                 isLiked = false,
                 duration = 0,
                 currentPosition = 0,
+                expectedGeneration = expectedGeneration,
             )
         }
     }
@@ -163,12 +167,21 @@ class PlaylistWidgetManager(
         currentPosition: Long = 0,
         controls: WidgetControls = WidgetControls(playbackRequested = isPlaying),
         preferPersistedArtwork: Boolean = false,
+        expectedGeneration: Long? = null,
     ) {
-        synchronized(this) {
-            lastWidgetState = WidgetState(title, artist, artworkUri, isPlaying, isLiked, duration, currentPosition)
-            lastControls = controls
-            this.preferPersistedArtwork = preferPersistedArtwork
-        }
+        val applied =
+            synchronized(this) {
+                if (expectedGeneration != null && expectedGeneration != stateGeneration) {
+                    false
+                } else {
+                    lastWidgetState = WidgetState(title, artist, artworkUri, isPlaying, isLiked, duration, currentPosition)
+                    lastControls = controls
+                    this.preferPersistedArtwork = preferPersistedArtwork
+                    stateGeneration++
+                    true
+                }
+            }
+        if (!applied) return
         refreshWidgetsFromLastState()
     }
 
@@ -528,7 +541,10 @@ class PlaylistWidgetManager(
         if (artworkUri != cachedArtworkUri) {
             val loaded =
                 if (preferPersisted) {
-                    WidgetStateStore.loadArtworkBitmap(context, artworkUri) ?: loadBitmap(artworkUri, 240)
+                    WidgetStateStore.loadArtworkBitmap(context, artworkUri)
+                        ?: loadBitmap(artworkUri, 240)?.also { recovered ->
+                            WidgetStateStore.saveArtwork(context, artworkUri, recovered, onlyIfCurrent = true)
+                        }
                 } else {
                     loadBitmap(artworkUri, 240) ?: WidgetStateStore.loadArtworkBitmap(context, artworkUri)
                 }

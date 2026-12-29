@@ -964,7 +964,10 @@ class MetrolistWidgetManager(
         val albumArt =
             artworkUri?.let { uri ->
                 if (preferPersisted) {
-                    WidgetStateStore.loadArtworkBitmap(context, uri) ?: loadAlbumArt(uri, 300)
+                    WidgetStateStore.loadArtworkBitmap(context, uri)
+                        ?: loadAlbumArt(uri, 300)?.also { loaded ->
+                            WidgetStateStore.saveArtwork(context, uri, loaded, onlyIfCurrent = true)
+                        }
                 } else {
                     loadAlbumArt(uri, 300) ?: WidgetStateStore.loadArtworkBitmap(context, uri)
                 }
