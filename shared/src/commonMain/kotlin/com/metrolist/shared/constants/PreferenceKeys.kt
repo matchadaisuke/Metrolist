@@ -221,6 +221,8 @@ val DeletedPlaylistIdsJsonKey = "deletedPlaylistIdsJson"
 val EqualizerProfilesJsonKey = "equalizerProfilesJson"
 val EqualizerCurrentProfileJsonKey = "equalizerCurrentProfileJson"
 val EqualizerActiveProfileIdKey = "equalizerActiveProfileId"
+val DisplayProfilesJsonKey = "displayProfilesJson"
+val ActiveDisplayProfileIdKey = "activeDisplayProfileId"
 val EqualizerEnabledKey = "equalizerEnabled"
 val AudioBoostDbKey = "audioBoostDb"
 
