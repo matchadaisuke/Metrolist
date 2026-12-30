@@ -1,0 +1,48 @@
+name: Sync upstream
+
+# Personal fork maintenance: merge upstream main daily, keeping this fork's
+# Japanese localization file as-is. No pull requests are created.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out fork main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge upstream, keeping Japanese localization
+        env:
+          JA_FILE: shared/src/commonMain/composeResources/values-ja/strings.xml
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/MetrolistGroup/Metrolist.git
+          git fetch upstream main
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "Already up to date with upstream."
+            exit 0
+          fi
+          cp "$JA_FILE" /tmp/strings-ja.xml
+          git merge -X ours --no-edit upstream/main
+          cp /tmp/strings-ja.xml "$JA_FILE"
+          if ! git diff --quiet -- "$JA_FILE"; then
+            git add "$JA_FILE"
+            git commit --amend --no-edit
+          fi
+          git push origin main
