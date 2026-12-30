@@ -1,7 +1,9 @@
 name: Sync upstream
 
-# Personal fork maintenance: merge upstream main daily, keeping this fork's
-# Japanese localization file as-is. No pull requests are created.
+# Personal fork maintenance: when upstream publishes a new version tag,
+# merge that tag daily-checked, keeping this fork's Japanese localization
+# file as-is, then build and publish a signed APK prerelease.
+# No new tag means no merge and no release. No pull requests are created.
 
 on:
   schedule:
@@ -10,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: sync-upstream
@@ -25,24 +28,33 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Merge upstream, keeping Japanese localization
+      - name: Merge latest upstream tag, keeping Japanese localization
         env:
           JA_FILE: shared/src/commonMain/composeResources/values-ja/strings.xml
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/MetrolistGroup/Metrolist.git
-          git fetch upstream main
-          if git merge-base --is-ancestor upstream/main HEAD; then
-            echo "Already up to date with upstream."
+          git fetch upstream --tags
+          latest_tag=$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)
+          if [ -z "$latest_tag" ]; then
+            echo "No upstream version tag found."
+            exit 0
+          fi
+          echo "Latest upstream tag: $latest_tag"
+          if git merge-base --is-ancestor "$latest_tag" HEAD; then
+            echo "Tag $latest_tag is already merged; no release."
             exit 0
           fi
           cp "$JA_FILE" /tmp/strings-ja.xml
-          git merge -X ours --no-edit upstream/main
+          git merge -X ours --no-edit "$latest_tag"
           cp /tmp/strings-ja.xml "$JA_FILE"
           if ! git diff --quiet -- "$JA_FILE"; then
             git add "$JA_FILE"
             git commit --amend --no-edit
           fi
           git push origin main
+          echo "Merged $latest_tag; starting Japanese APK release build."
+          GH_TOKEN="$GITHUB_TOKEN" gh workflow run build-ja-apk.yml --ref main --repo "$GITHUB_REPOSITORY" -f upstream_tag="$latest_tag"
