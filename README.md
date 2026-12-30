@@ -1,3 +1,6 @@
+> [!NOTE]
+> 日本語最適化版フォークです。上流: [MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist)
+
 <div style="display: flex; gap: 1rem;">
   <img src="fastlane/metadata/android/en-US/images/icon.png" alt="Metrolist app icon" width="200" height="200" />
   <div>
