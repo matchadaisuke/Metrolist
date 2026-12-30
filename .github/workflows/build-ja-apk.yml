@@ -1,0 +1,70 @@
+name: Build Japanese APK
+
+# Personal fork build: debug-signed APK with the optimized Japanese
+# localization, published as a prerelease on this fork only.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-ja-apk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out fork main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          submodules: recursive
+
+      - name: Prepare CI Gradle
+        uses: ./.github/actions/prepare-ci-gradle
+        with:
+          cache-scope: android-ja-debug
+          persist-configuration-cache: 'false'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: false
+          packages: ''
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: android --sdk="$ANDROID_HOME" --no-metrics sdk install platform-tools < <(yes)
+
+      - name: Build debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew :androidApp:assembleStandardDebug --no-daemon \
+            "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
+
+      - name: Package and publish prerelease
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(sed -nE 's/^appVersion=(.+)$/\1/p' gradle.properties)
+          stamp=$(TZ=Asia/Tokyo date +%Y%m%d-%H%M)
+          apk=$(find androidApp/build/outputs/apk/standard/debug -name '*.apk' | head -n 1)
+          test -n "$apk"
+          grep -a -q '高く評価した曲' "$apk"
+          name="Metrolist-ja-${version}-${stamp}.apk"
+          cp "$apk" "$name"
+          sha256sum "$name"
+          tag="ja-v${version}-${stamp}"
+          gh release create "$tag" "$name" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Metrolist Japanese ${version} (${stamp})" \
+            --prerelease \
+            --notes "Personal build with optimized Japanese localization (debug-signed; uninstall the official app before installing). Based on upstream main plus the Japanese strings.xml from this fork."
+          echo "Published $tag with $name"
