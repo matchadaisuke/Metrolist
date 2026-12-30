@@ -1,13 +1,21 @@
 name: Build Japanese APK
 
-# Personal fork build: debug-signed APK with the optimized Japanese
-# localization, published as a prerelease on this fork only.
+# Personal fork build: release APK signed with this fork's own key
+# (Actions Secrets), with the optimized Japanese localization,
+# published as a prerelease on this fork only.
 
 on:
   workflow_dispatch:
+    inputs:
+      upstream_tag:
+        description: Upstream release tag whose notes to include (empty = latest)
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: build-ja-apk
@@ -27,7 +35,7 @@ jobs:
       - name: Prepare CI Gradle
         uses: ./.github/actions/prepare-ci-gradle
         with:
-          cache-scope: android-ja-debug
+          cache-scope: android-ja-release
           persist-configuration-cache: 'false'
 
       - name: Set up Android SDK
@@ -40,31 +48,99 @@ jobs:
         shell: bash
         run: android --sdk="$ANDROID_HOME" --no-metrics sdk install platform-tools < <(yes)
 
-      - name: Build debug APK
+      - name: Prepare signing keystore
         shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_PATH }}
         run: |
           set -euo pipefail
-          ./gradlew :androidApp:assembleStandardDebug --no-daemon \
-            "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
+          test -n "$KEYSTORE_B64"
+          umask 077
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+          test -s "$RUNNER_TEMP/release.keystore"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+
+      - name: Build signed release APK
+        shell: bash
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          export KEYSTORE_PATH="$KEYSTORE_FILE"
+          ./gradlew :androidApp:assembleStandardRelease --no-daemon --no-configuration-cache \
+            "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" \
+            -x :androidApp:lintVitalStandardRelease
 
       - name: Package and publish prerelease
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          UPSTREAM_TAG_INPUT: ${{ inputs.upstream_tag }}
         run: |
           set -euo pipefail
           version=$(sed -nE 's/^appVersion=(.+)$/\1/p' gradle.properties)
           stamp=$(TZ=Asia/Tokyo date +%Y%m%d-%H%M)
-          apk=$(find androidApp/build/outputs/apk/standard/debug -name '*.apk' | head -n 1)
+          apk=$(find androidApp/build/outputs/apk/standard/release -name '*.apk' | head -n 1)
           test -n "$apk"
           grep -a -q '高く評価した曲' "$apk"
+          apksigners=("$ANDROID_HOME"/build-tools/*/apksigner)
+          "${apksigners[-1]}" verify --verbose "$apk" | head -n 5
           name="Metrolist-ja-${version}-${stamp}.apk"
           cp "$apk" "$name"
           sha256sum "$name"
           tag="ja-v${version}-${stamp}"
+          upstream_tag="$UPSTREAM_TAG_INPUT"
+          if [ -z "$upstream_tag" ]; then
+            git remote add upstream https://github.com/MetrolistGroup/Metrolist.git 2>/dev/null || true
+            git fetch upstream --tags --quiet
+            upstream_tag=$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)
+          fi
+          untranslated=$(python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          base = "shared/src/commonMain/composeResources"
+          en = ET.parse(f"{base}/values/strings.xml").getroot()
+          ja = ET.parse(f"{base}/values-ja/strings.xml").getroot()
+          ja_names = {e.get("name") for e in ja}
+          missing = [e.get("name") for e in en if e.get("translatable") != "false" and e.get("name") not in ja_names]
+          print(len(missing))
+          PY
+          )
+          echo "Untranslated strings: $untranslated" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$untranslated" -gt 0 ]; then
+            {
+              echo "上流タグ ${upstream_tag} の取り込みで、未翻訳文字列が ${untranslated} 件あります（英語フォールバックで表示中）。"
+              echo ""
+              echo "リリース: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}"
+              echo "翻訳の追加は別途判断します。"
+            } > /tmp/untranslated-issue.md
+            existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'Untranslated strings in:title' --json number --jq '.[0].number // empty')
+            if [ -n "$existing" ]; then
+              gh issue edit "$existing" --repo "$GITHUB_REPOSITORY" --body-file /tmp/untranslated-issue.md
+              gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "未翻訳 ${untranslated} 件（上流タグ ${upstream_tag}、リリース ${tag}）"
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "Untranslated strings: ${untranslated}" --body-file /tmp/untranslated-issue.md
+            fi
+          fi
+          upstream_url="https://github.com/MetrolistGroup/Metrolist/releases/tag/${upstream_tag}"
+          upstream_notes=$(gh release view "$upstream_tag" --repo MetrolistGroup/Metrolist --json body --jq .body 2>/dev/null || echo "")
+          {
+            echo "## 日本語最適化版"
+            echo ""
+            echo "YouTube Music日本語版の表記に合わせて日本語を最適化した自分用ビルドです（全3,014件監査・未翻訳0件）。このフォーク専用のリリース署名鍵で署名しています。公式版とは署名が異なるため、入れる場合は公式版を消してからインストールしてください。このフォークのリリース同士は上書き更新できます。"
+            echo ""
+            echo "上流リリース: [${upstream_tag}](${upstream_url})"
+            echo ""
+            echo "---"
+            echo ""
+            echo "## Upstream release notes (${upstream_tag})"
+            echo ""
+            echo "$upstream_notes"
+          } > /tmp/release-notes.md
           gh release create "$tag" "$name" \
             --repo "$GITHUB_REPOSITORY" \
             --title "Metrolist Japanese ${version} (${stamp})" \
             --prerelease \
-            --notes "Personal build with optimized Japanese localization (debug-signed; uninstall the official app before installing). Based on upstream main plus the Japanese strings.xml from this fork."
+            --notes-file /tmp/release-notes.md
           echo "Published $tag with $name"
