@@ -7,6 +7,7 @@
     <!-- Bottom navigation -->
     <string name="home">Accueil</string>
     <string name="offline_mode">Hors ligne</string>
+    <string name="offline_mode_desc">Désactiver les données mobiles ou l'accès internet de Metrolist.</string>
     <string name="offline_mode_off">Désactivé</string>
     <string name="offline_mode_wifi_only">Wi-Fi uniquement</string>
     <string name="offline_mode_wifi_only_desc">Metrolist se déconnecte lorsque votre appareil utilise les données mobiles.</string>
@@ -15,15 +16,6 @@
     <string name="offline_mode_sign_in">Une connexion Internet est nécessaire pour vous connecter. Désactivez le mode hors ligne pour continuer.</string>
     <string name="playback_error_offline_mode">Ce titre n'est pas enregistré sur votre appareil. Désactivez le mode hors ligne pour l'écouter.</string>
     <string name="offline_mode_turn_off">Désactiver</string>
-    <string name="offline_lyrics_download">Télécharger les paroles</string>
-    <string name="offline_lyrics_desc">Enregistrez les paroles des morceaux que vous avez téléchargés et mis en cache avant de vous déconnecter d'Internet.</string>
-    <string name="offline_lyrics_progress">%1$d titres sur %2$d ont été vérifiés</string>
-    <plurals name="offline_lyrics_saved">
-        <item quantity="one">Paroles enregistrées pour %1$d titre</item>
-        <item quantity="many">Paroles enregistrées pour %1$d titres</item>
-        <item quantity="other">Paroles enregistrées pour %1$d titres</item>
-    </plurals>
-    <string name="offline_lyrics_failed">Impossible de télécharger les paroles. Réessayez.</string>
     <string name="songs">Titres</string>
     <string name="artists">Artistes</string>
     <string name="verified_artists">Artistes vérifié·e·s</string>
@@ -72,6 +64,7 @@
     <string name="downloaded_songs">Titres téléchargés</string>
     <!-- Button -->
     <string name="retry">Réessayer</string>
+    <string name="retry_all">Réessayer tout</string>
     <string name="shuffle">Aléatoire</string>
     <string name="reset">Réinitialiser</string>
     <string name="settings_reset_to_default">Rétablir les valeurs par défaut</string>
@@ -263,6 +256,9 @@
     <string name="classic_recommendations">Recommandations classiques</string>
     <string name="classic_recommendations_desc">Créez des sélections rapides à partir de votre historique d'écoute et écoutez vos vidéos YouTube préférées les unes après les autres, comme sur Metrolist 13</string>
     <string name="classic_recommendations_desc_desktop">Écoutez vos vidéos YouTube préférées les unes après les autres, comme sur Metrolist 13</string>
+    <string name="audio_output_device">Périphérique de sortie audio</string>
+    <string name="audio_output_system_default">Paramètres par défaut du système</string>
+    <string name="audio_output_disconnected">%1$s (non connecté)</string>
     <string name="skip_silence">Sauter les silences</string>
     <string name="audio_normalization">Normalisation audio</string>
     <string name="auto_skip_next_on_error">Passer au titre suivant en cas d'erreur</string>
@@ -314,8 +310,8 @@
     <string name="apple_music_artist_video_quality_title">Qualité vidéo du profil de l'artiste</string>
     <string name="apple_music_artist_video_quality_description">Choisissez la résolution maximale pour les vidéos animées de profil d'artiste</string>
     <string name="youtube_canvas_quality">Qualité des canvas YouTube</string>
-    <string name="youtube_canvas_quality_desc">Résolution des clips vidéos de YouTube utilisés comme canvas d’arrière-plan pendant la lecture</string>
-    <string name="youtube_video_canvas">Canvas vidéo YouTube</string>
+    <string name="youtube_canvas_quality_desc">Résolution des vidéos YouTube utilisées en arrière-plan Canvas pendant la lecture</string>
+    <string name="youtube_video_canvas">Canvas des vidéos YouTube</string>
     <string name="play_music_videos">Lire les clips musicaux</string>
     <string name="player_canvas_desc">Lire les vidéos Spotify et YouTube Canvas en arrière-plan du lecteur agrandi lorsqu'elles sont disponibles. Cela nécessite davantage d'espace de stockage et de données mobiles.</string>
     <string name="enable_animated_covers">Pochettes animées</string>
@@ -348,7 +344,7 @@
     <string name="hide_from_home">Masquer de la page d'accueil</string>
     <string name="hidden_from_home">%1$s masqué depuis la page d'accueil</string>
     <string name="hidden_home_items">Masqués de la page d'accueil</string>
-    <string name="hidden_home_items_desc">Restaurez les éléments que vous avez masqués de la page d'accueil. Les éléments épinglés à l'Accès rapide restent visibles.</string>
+    <string name="hidden_home_items_desc">Affichez et masquez les artistes et les podcasts masqués sur la page d'accueil. Les éléments épinglés à l'« Accès Rapide » à contenu explicite restent visibles.</string>
     <string name="hidden_home_items_empty">Aucun élément n'est masqué sur la page d'accueil</string>
     <string name="show_on_home">Afficher sur la page d'accueil</string>
     <string name="show_again">Afficher à nouveau</string>
@@ -367,6 +363,7 @@
     <string name="backup_create_success">Sauvegarde créée</string>
     <string name="backup_create_failed">Impossible de créer une sauvegarde</string>
     <string name="restore_failed">Échec de la restauration de la sauvegarde</string>
+    <string name="restore_credentials_recovering">Attendez que Metrolist récupère vos identifiants enregistrés avant de restaurer une autre sauvegarde.</string>
     <string name="dismiss">Masquer</string>
     <string name="bottom_sheet_pane_title">Panneau inférieur</string>
     <string name="preview">Prévisualisation</string>
@@ -441,6 +438,7 @@
     <string name="track_transition_fade_desc">Effectuez une transition en fondu enchaîné entre le titre en cours et le suivant</string>
     <string name="settings_content_title">Contenu</string>
     <string name="settings_content_description">Langue, flux, découverte</string>
+    <string name="settings_network">Réseau</string>
     <string name="settings_lyrics_description">Récupération et traduction des paroles</string>
     <string name="settings_privacy_security">Confidentialité et sécurité</string>
     <string name="settings_privacy_description">Historique, restrictions relatives aux captures d'écran</string>
@@ -586,9 +584,9 @@
     <string name="lyrics_provider_unison_description">Cette source issue du crowdsourcing effectue des correspondances à partir de l'identifiant YouTube ou des métadonnées. Elle peut fournir des paroles synchronisées au mot près, à la ligne près ou sous forme brute.</string>
     <string name="lyrics_provider_lrclib_description">Base de données communautaire contenant des paroles synchronisées ou simples</string>
     <string name="lyrics_provider_lrcred_description">Base de données contenant les paroles ligne par ligne et mot à mot, avec horodatage ou synchronisation automatique</string>
-    <string name="lyrics_provider_kugou_description">Paroles LRC synchronisées ligne par ligne avec correspondance de durée, particulièrement utile pour la musique chinoise et plus généralement asiatique</string>
-    <string name="lyrics_provider_paxsenix_description">Recherche dans Apple Music et récupère les paroles synchronisées mot par mot, les voix de fond, et les transcriptions</string>
-    <string name="lyrics_provider_lyrics_plus_description">Source multi-backend avec des paroles synchronisées mot par mot ou ligne par ligne, les rôles des chanteurs, les voix de fond, et les transcriptions</string>
+    <string name="lyrics_provider_kugou_description">Fichier LRC synchronisé avec les paroles et adapté à la durée des morceaux, particulièrement utile pour la musique chinoise et asiatique</string>
+    <string name="lyrics_provider_paxsenix_description">Paxsenix effectue des recherches sur Apple Music et récupère les paroles synchronisées, les chœurs et les translittérations</string>
+    <string name="lyrics_provider_lyrics_plus_description">Source multi-backend comprenant le timing des mots ou des lignes, les rôles des chanteurs, les chœurs et les translittérations</string>
     <string name="lyrics_provider_youtube_captions_description">Sous-titres de la vidéo YouTube en question, avec l'indication de la durée des mots lorsque celle-ci est disponible</string>
     <string name="lyrics_provider_youtube_music_description">Paroles synchronisées ou simples issues de YouTube Music</string>
     <string name="lyrics_provider_simpmusic_description">Paroles fournies par la communauté et associées à un identifiant YouTube. La recherche automatique utilise cette source uniquement pour les clips musicaux.</string>
@@ -597,24 +595,24 @@
     <string name="lyrics_text_position_center">Centre</string>
     <string name="lyrics_text_position_right">Droite</string>
     <string name="lyrics_respect_agent_positioning">Aligner selon le rôle</string>
-    <string name="lyrics_respect_agent_positioning_desc">Aligne les paroles selon le rôle du chanteur (ex. voix de fond)</string>
-    <string name="active_lyrics_alignment">Alignement de la ligne de paroles affichée dans le lecteur</string>
+    <string name="lyrics_respect_agent_positioning_desc">Utilisez les rôles des chanteurs pour synchroniser les lignes de paroles, y compris les chœurs</string>
+    <string name="active_lyrics_alignment">Alignement actif des lignes de paroles</string>
     <string name="lyrics_alignment">Alignement des paroles</string>
     <string name="lyrics_behavior">Comportement des paroles</string>
     <string name="lyrics_source_preference">Gérer les sources de paroles</string>
-    <string name="lyrics_hide_status_bar_fullscreen">Masquer les commandes multimédias en plein écran</string>
-    <string name="lyrics_hide_status_bar_fullscreen_desc">Masque les commandes multimédias lorsque les paroles sont affichées en plein écran</string>
-    <string name="lyrics_change_on_tap">Appuyer pour changer</string>
+    <string name="lyrics_hide_status_bar_fullscreen">Masquer les commandes multimédia en mode plein écran</string>
+    <string name="lyrics_hide_status_bar_fullscreen_desc">Masquez les commandes multimédia lorsque les paroles sont affichées en plein écran</string>
+    <string name="lyrics_change_on_tap">Appuyer sur les paroles pour changer</string>
     <string name="lyrics_change_on_tap_desc">Quand l'option est activée, appuyer sur une ligne de paroles déplace la lecture à cet endroit.</string>
     <string name="lyrics_auto_scroll">Défilement automatique</string>
     <string name="lyrics_auto_scroll_desc">Les paroles synchronisées défilent automatiquement avec la lecture</string>
     <string name="lyrics_show_on_player">Afficher dans le lecteur</string>
-    <string name="lyrics_show_on_player_desc">Affiche les paroles une ligne à la fois dans le lecteur</string>
-    <string name="lyrics_active_line_above_artwork">Paroles au-dessus de l'illustration</string>
-    <string name="lyrics_active_line_above_artwork_desc">Affichez la ligne de paroles en cours au-dessus de la pochette de l'album plutôt qu'en dessous</string>
+    <string name="lyrics_show_on_player_desc">Afficher la ligne de paroles en cours dans le lecteur</string>
+    <string name="lyrics_active_line_above_artwork">Paroles au-dessus de la pochette</string>
+    <string name="lyrics_active_line_above_artwork_desc">Afficher la ligne de paroles en cours au-dessus de la pochette de l'album plutôt qu'en dessous</string>
     <string name="lyrics_display">Affichage</string>
     <string name="lyrics_accessibility">Accessibilité</string>
-    <string name="lyrics_active_by_real_timing">Mettre en surbrillance les paroles en fonction de leur horodatage</string>
+    <string name="lyrics_active_by_real_timing">Mettre en surbrillance les paroles en fonction de leurs horodatages</string>
     <string name="lyrics_active_by_real_timing_description">Met en surbrillance chaque ligne uniquement pendant sa propre durée, même lorsque les lignes se chevauchent</string>
     <string name="lyrics_progressive_blur">Flou progressif des paroles</string>
     <string name="lyrics_progressive_blur_description">Ajoute un effet de flou progressif aux paroles suivant et précédent la ligne en cours de lecture</string>
@@ -672,7 +670,7 @@
     <string name="resume_on_open_nothing">Ne rien faire</string>
     <string name="resume_on_open_continue">Continuer une fois l'application ouverte</string>
     <string name="continue_playback_title">Reprendre la lecture ?</string>
-    <string name="continue_playback_message">Reprendre la lecture de %1$s ?</string>
+    <string name="continue_playback_message">Reprendre la lecture de «%1$s» ?</string>
     <string name="yes">Oui</string>
     <string name="no">Non</string>
     <string name="voice_search">Recherche vocale</string>
@@ -702,7 +700,7 @@
     </plurals>
     <string name="spotify_login_page_failed">Échec du chargement de la page de connexion à Spotify : %1$s</string>
     <string name="import_playlist">Importer une playlist</string>
-    <string name="playlist_url">URL ou ID de playlist</string>
+    <string name="playlist_url">URL ou ID de la playlist</string>
     <string name="playlist_name">Nom de la playlist</string>
     <string name="load_playlist">Charger une playlist</string>
     <string name="local_playlist">Playlist locale</string>
@@ -821,14 +819,16 @@
     <string name="hide_podcasts_desc">Masquez les podcasts et les épisodes lors de la navigation, de la recherche et de la lecture</string>
     <string name="hide_playlist_recommendations">Masquer les suggestions dans les playlists</string>
     <string name="hide_playlist_recommendations_desc">Masque les suggestions de titres en bas des playlists</string>
+    <string name="hide_home_genre_chips">Masquer les puces de genres de la page d'accueil</string>
+    <string name="hide_home_genre_chips_desc">Masquer la rangée de puces de genres et d'ambiances en haut de l'écran d'accueil</string>
     <string name="hide_short_songs">Masquer les titres courts</string>
     <string name="hide_short_songs_desc">Masquez les extraits, les « Shorts » audio et les autres titres dont la durée est inférieure à celle définie</string>
     <string name="minimum_song_duration">Durée minimale des titres</string>
     <string name="minimum_song_duration_desc">Masquez les titres d'une durée inférieure à %1$d secondes</string>
-    <string name="skip_soundproof_artists">Éviter la musique générée par l'IA grâce à SoundProof</string>
+    <string name="skip_soundproof_artists">Éviter la musique générée par IA grâce à SoundProof</string>
     <string name="skip_soundproof_artists_desc">Téléchargez quotidiennement la liste SoundProof depuis GitHub. Metrolist vérifie les noms d'artistes sur cet appareil et peut ignorer ceux qui portent le même nom. Données fournies par NuclearBlox (ODbL 1.0) et Soul0verAI par xoundbyte (CC BY 4.0).</string>
-    <string name="block_ai_slop_artists">Masquer la musique générée par l'IA</string>
-    <string name="block_ai_slop_artists_desc">Vérifiez les titres visibles avec YouTube Music. Les titres signalés comme ayant été générés par l'IA sont masqués sur la page d'accueil, dans la radio et dans les suggestions, et sont signalés par un badge « IA » dans vos playlists, votre bibliothèque et les résultats de recherche. Masquez également les artistes sur Override92/AiSList. La liste sous licence CC BY-NC 4.0 est mise à jour quotidiennement et fonctionne hors ligne.</string>
+    <string name="block_ai_slop_artists">Masquer la musique générée par IA</string>
+    <string name="block_ai_slop_artists_desc">Vérifiez les titres visibles avec YouTube Music. Les titres signalés comme ayant été générés par IA sont masqués sur la page d'accueil, dans la radio et dans les suggestions, et sont signalés par un badge « IA » dans vos playlists, votre bibliothèque et les résultats de recherche. Masquez également les artistes sur Override92/AiSList. La liste sous licence CC BY-NC 4.0 est mise à jour quotidiennement et fonctionne hors ligne.</string>
     <!-- Settings: Listen Together -->
     <string name="listen_together_entry_subtitle">Écoutez de la musique avec vos ami·e·s en temps réel.</string>
     <string name="listen_together_description">Écoutez de la musique avec vos ami·e·s en temps réel. Créez un salon ou rejoignez-en un avec un code.</string>
@@ -1096,7 +1096,7 @@
     <string name="deepl_api_key">Clé API DeepL</string>
     <string name="delete_all_recent_from_searches_question">Effacer tous les titres recherchés récemment ?</string>
     <string name="delete_all_recent_searches_question">Ceci va effacer toutes les recherches récentes</string>
-    <string name="delete_downloaded_audio">Supprime le fichier audio téléchargé</string>
+    <string name="delete_downloaded_audio">Supprimer l'audio téléchargé</string>
     <string name="delete_downloaded_episodes">Supprimer les épisodes téléchargés</string>
     <string name="delete_failed">Échec de la suppression</string>
     <string name="delete_playlist">Supprimer la playlist</string>
@@ -1109,11 +1109,11 @@
     <string name="disliked_song">Titre masqué</string>
     <string name="dislike_song">Je n'aime pas</string>
     <string name="done">Valider</string>
-    <string name="download_not_found">Téléchargements introuvables</string>
+    <string name="download_not_found">Téléchargement introuvable</string>
     <string name="drag_to_reorder">Faites glisser pour réorganiser</string>
     <string name="duplicate_song">Titre en double</string>
     <string name="duration">Durée</string>
-    <string name="edit_song_description">Modifier le nom et l'artiste</string>
+    <string name="edit_song_description">Modifier le nom du titre et l'artiste</string>
     <string name="episode">Épisode</string>
     <string name="episode_actions">Actions liées à l'épisode</string>
     <string name="error_occurred">Une erreur est survenue</string>
@@ -1136,7 +1136,7 @@
     <string name="history_also_delete_from_youtube">Supprimer aussi de YouTube</string>
     <string name="history_delete_item_title">Supprimer de l'historique ?</string>
     <string name="history_deleting_message">Suppression de l'élément de l'historique en cours…</string>
-    <string name="history_deleting_title">Retrait de l'historique</string>
+    <string name="history_deleting_title">Suppression de l'historique</string>
     <string name="history_empty">Aucun historique de lecture</string>
     <string name="history_just_now">À l'instant</string>
     <string name="history_no_search_results">Aucun résultat</string>
@@ -1294,6 +1294,8 @@
     <string name="skip">Passer</string>
     <string name="skipped_duplicate">Doublon ignoré</string>
     <string name="small_album_art">Petite pochette d'album</string>
+    <string name="show_album_art">Afficher la pochette de l'album</string>
+    <string name="show_canvas">Afficher le Canvas</string>
     <string name="solid_black">Noir</string>
     <string name="song_already_in_playlist">%1$s figure déjà dans cette playlist.</string>
     <string name="song_already_in_named_playlist">%1$s se trouve déjà dans %2$s.</string>
@@ -1342,6 +1344,7 @@
     <string name="theme_mode_light">Clair</string>
     <string name="tv_sign_in_warning">La page de connexion Google peut s'avérer difficile à utiliser avec une télécommande. Connectez un clavier ou une souris si la navigation à l'aide du pavé directionnel ne vous permet pas d'accéder à un champ.</string>
     <string name="unable_to_load_podcast">Impossible de charger le podcast</string>
+    <string name="podcast_unavailable_signed_out">YouTube Music n'a pas affiché ce podcast. Certains podcasts ne s'affichent que lorsque vous êtes connecté.</string>
     <string name="unable_to_update_podcast">Impossible de mettre à jour le podcast</string>
     <string name="unavailable">Indisponible</string>
     <string name="unknown_artist">Artiste inconnu·e</string>
@@ -1360,6 +1363,7 @@
     <string name="library_sort_updated">Modifié récemment</string>
     <string name="library_empty">Votre bibliothèque est vide</string>
     <string name="library_albums_liked_empty">Aucun album n'a été ajouté à vos favoris. Sélectionnez « Bibliothèque » pour afficher les albums contenant les titres de votre bibliothèque.</string>
+    <string name="library_artists_subscribed_empty">Aucun artiste abonné. Sélectionnez « Bibliothèque » pour afficher les artistes présents dans votre bibliothèque musicale.</string>
     <string name="new_playlist">Nouvelle playlist</string>
     <string name="new_label">Nouveau</string>
     <string name="sort_options">Options de tri</string>
@@ -1581,6 +1585,15 @@
     <string name="keep_screen_on_both">%1$s + %2$s</string>
     <string name="beta_tag">[BÊTA]</string>
     <string name="crossfade">Fondu enchaîné</string>
+    <string name="settings_mix_description">Fonctionnalités de Mix, où l'activer et comment modifier une transition</string>
+    <string name="settings_mix_about">Que ce que fait le Mix</string>
+    <string name="settings_mix_about_desc">La fonction « Mix » enchaîne la fin d'une chanson avec le début de la suivante, comme le ferait un DJ. Elle aligne les temps lorsqu'elle parvient à les faire coïncider. Sinon, elle effectue un court fondu enchaîné.</string>
+    <string name="settings_mix_turn_on">Allumez-le</string>
+    <string name="settings_mix_turn_on_desc">Ouvrez une playlist, sélectionnez « Mix » en haut de la page ou dans son menu, puis lancez la lecture de la playlist depuis cette page. Chaque playlist dispose de son propre bouton.</string>
+    <string name="settings_mix_edit">Modifier une transition</string>
+    <string name="settings_mix_edit_desc">Lorsque Mix est activé, la playlist comporte un bouton entre les morceaux. Il indique %1$s, ou %2$s une fois que vous l'avez modifié. Sélectionnez-le pour ouvrir l'éditeur de transitions.</string>
+    <string name="settings_mix_skipped">Quand les morceaux ne s'harmonisent pas</string>
+    <string name="settings_mix_skipped_desc">Mix a besoin de l'ordre propre à la playlist ; il ne fait donc rien lorsque vous activez le mode aléatoire, que vous triez les titres selon un autre critère ou que vous écoutez les résultats de recherche. Il ignore également la lecture de vidéos, les diffusions en direct, les titres que vous ajoutez à la file d'attente, les titres recommandés et la fonction « Listen Together ».</string>
     <string name="automix_mobile_data">Utiliser les données mobiles pour Mix</string>
     <string name="automix_mobile_data_confirm">Les morceaux qui ne sont pas mis en cache seront téléchargés une deuxième fois via les données mobiles.</string>
     <string name="mixing_enable">Mix</string>
@@ -1641,13 +1654,25 @@
     <string name="mixing_style_filter_14">Filtre passe-haut à demi-bande</string>
     <string name="mixing_style_filter_15">Extrémité anti-bruit</string>
     <string name="mixing_style_fx_1">Réverbération en dehors du centre</string>
+    <string name="mixing_style_fx_2">Réverbe — coupure en fin</string>
+    <string name="mixing_style_fx_3">Réverbe — sortie en fin</string>
+    <string name="mixing_style_fx_8">Délai ½ — coupure en fin</string>
+    <string name="mixing_style_fx_9">Délai ¾ — coupure en fin</string>
+    <string name="mixing_style_fx_4">Écho ½ — coupure en fin</string>
+    <string name="mixing_style_fx_5">Écho ¾ — sortie en fin</string>
+    <string name="mixing_style_fx_6">Écho ¾ — coupure en fin</string>
+    <string name="mixing_style_fx_7">Écho ¾ — sortie en fin</string>
+    <string name="mixing_style_fx_10">Écho 1 — coupure en fin</string>
+    <string name="mixing_style_fx_11">Écho 1 — sortie en fin</string>
     <string name="mixing_beat_match">Correspondance rythmique</string>
+    <string name="mixing_finding_beats">Recherche des temps en cours. La synchronisation démarrera une fois détectée.</string>
     <string name="mixing_no_match_here">Il n'y a pas de synchronisation des rythmes ici. Essayez un autre point de départ.</string>
     <string name="mixing_not_beat_matchable">Il n'est pas possible de synchroniser les rythmes entre ces morceaux</string>
     <string name="mixing_analyzing">Analyse en cours…</string>
     <string name="mixing_wait_wifi">En attente du Wi-Fi</string>
     <string name="mixing_wait_cool">En attendant que ça refroidisse</string>
     <string name="mixing_transition_title">Transition</string>
+    <string name="mixing_time_position">%1$s\u2003mesure %2$d.%3$d</string>
     <string name="mixing_move_back_beat">Reculez d’un temps</string>
     <string name="mixing_move_forward_beat">Avancez d’un temps</string>
     <string name="mixing_move_back_bar">Reculer d'une mesure</string>
@@ -1657,15 +1682,15 @@
     <string name="crossfade_gapless_desc">Désactive le fondu enchainé dans les albums gapless</string>
     <!-- Romanization Settings -->
     <string name="lyrics_show_translations">Traductions</string>
-    <string name="lyrics_translation_ai_running">Traduction avec l'IA…</string>
-    <string name="lyrics_translation_ai_shown">Traduit par l'IA</string>
+    <string name="lyrics_translation_ai_running">Traduction par IA…</string>
+    <string name="lyrics_translation_ai_shown">Traduit par IA</string>
     <string name="lyrics_translation_ai_available">Activer pour traduire avec l'IA</string>
     <string name="lyrics_translation_ai_set_up">Configurer l'IA pour lire les paroles dans votre langue</string>
     <string name="lyrics_translation_source_shown">Fournie avec les paroles</string>
     <string name="lyrics_translation_hidden">Traduction prête. Activez-la pour l'afficher.</string>
     <string name="lyrics_translation_none">Ce titre n'a pas besoin de traduction</string>
     <string name="lyrics_translation_again">Retraduire</string>
-    <string name="lyrics_translation_again_description">Demander une nouvelle traduction à l'IA</string>
+    <string name="lyrics_translation_again_description">Demander une nouvelle traduction par IA</string>
     <string name="lyrics_romanize_title">Transcription</string>
     <!-- Lyrics Offset Settings -->
     <string name="lyrics_offset">Décalage des paroles</string>
@@ -1887,6 +1912,7 @@
     <string name="account_logout_confirm">Se déconnecter ?</string>
     <string name="account_logout_message">Vous allez être déconnecté de votre compte YouTube Music sur cet appareil. Les contenus téléchargés et locaux resteront disponibles.</string>
     <string name="account_sign_in">Se connecter</string>
+    <string name="account_windows_restore_pending">Metrolist réessaie de restaurer vos identifiants enregistrés. Si Windows ne parvient toujours pas à les déchiffrer lors de votre prochaine connexion, Metrolist les sauvegardera et créera un nouveau fichier.</string>
     <string name="account_keyring_required">Déverrouillez votre trousseau système pour restaurer votre compte.</string>
     <string name="account_linux_keyring_required">Pour restaurer votre compte, installez secret-tool (libsecret) et déverrouillez votre trousseau.</string>
     <string name="account_keyring_save_required">Déverrouillez ou créez un trousseau système pour stocker vos identifiants de compte en toute sécurité.</string>
@@ -1910,7 +1936,7 @@
     <string name="spotify_session_sign_in">Connectez-vous à Spotify pour continuer</string>
     <string name="spotify_login_sign_in">Connexion à Spotify</string>
     <string name="spotify_login_ready">Prêt à se connecter à Spotify.</string>
-    <string name="spotify_login_waiting">En attente de la connexion à Spotify…</string>
+    <string name="spotify_login_waiting">En attente de la connexion à Spotify&#8230;</string>
     <string name="spotify_login_open">Page de connexion ouverte</string>
     <string name="spotify_login_button">Se connecter</string>
     <string name="spotify_import_picker_title">Sélectionnez des playlists</string>
@@ -2153,6 +2179,7 @@
     <string name="more_options_for">Plus d'options pour %1$s</string>
     <string name="keyboard_shortcuts_sheet">Liste des raccourcis clavier</string>
     <string name="keyboard_shortcuts">Raccourcis clavier</string>
+    <string name="control_with_shortcut">%1$s (%2$s)</string>
     <string name="press_x_or_esc_to_dismiss">Appuyez sur %1$s + ` ou Échap pour quitter</string>
     <string name="search_shortcuts">Recherche dans les raccourcis…</string>
     <string name="no_shortcuts_matching">Aucun raccourci correspondant à %1$s</string>
@@ -2432,6 +2459,7 @@
     <string name="import_status_fetching_tracks">Chargement des titres : %1$d / %2$s…</string>
     <string name="import_status_matching_tracks_short">%1$d sur %2$d titres…</string>
     <string name="import_status_search_paused">YouTube Music limite les recherches. %1$d sur %2$d vérifiés, en attente de poursuite…</string>
+    <string name="import_queue_count">%1$d / %2$d</string>
     <string name="import_status_saving_tracks">Sauvegarde dans la bibliothèque : %1$d / %2$d…</string>
     <string name="import_status_completed">Importation terminée</string>
     <plurals name="import_unresolved_songs">
@@ -2455,6 +2483,7 @@
     <string name="import_duplicate_playlist_title">Cette playlist existe déjà</string>
     <string name="import_duplicate_playlist_message">Une playlist nommée %1$s existe déjà et contient %2$d titres. Importer quand même ?</string>
     <string name="import_duplicate_playlist_import_anyway">Importer quand même</string>
+    <string name="import_duplicate_playlist_add_missing">Ajouter les titres manquants</string>
     <string name="import_duplicate_playlist_skip">Passer</string>
     <string name="import_action_start">Importer</string>
     <string name="import_action_choose_file">Sélectionnez un fichier</string>
@@ -2682,7 +2711,7 @@
     <string name="settings_storage_summary">%1$s utilisés • %2$s disponibles</string>
     <string name="new_badge">Nouveau</string>
     <string name="ai_badge">IA</string>
-    <string name="ai_badge_description">Marqué comme « généré par l'IA » par YouTube Music</string>
+    <string name="ai_badge_description">Marqué comme « généré par IA » par YouTube Music</string>
     <string name="live">EN DIRECT</string>
     <string name="application_failure_log_raw_description">Les évènements liés à la lecture et les erreurs de l'application sont enregistrés ici. Les évènements liés à l'interface ne sont pas inclus.</string>
     <string name="application_failure_log_raw_empty">Aucun évènement enregistré pour l'instant.</string>
@@ -2958,7 +2987,6 @@
     <string name="mini_player_shape_motion">Rotation du biscuit pendant la lecture</string>
     <string name="mini_player_progress_overlay">Barre de progression circulaire</string>
     <string name="mini_player_artwork_playback">Appuyer sur la pochette pour mettre en pause</string>
-    <string name="mini_player_play_pause_button">Lecture/pause</string>
     <string name="statistics_continuous_mode">Glissant</string>
     <string name="statistics_calendar_mode">Calendaire</string>
     <string name="lyrics_provider_user">Utilisateur</string>
@@ -2976,8 +3004,9 @@
     <string name="lyrics_editor_revert">Rétablir les paroles d'origine</string>
     <string name="lyrics_editor_revert_message">Ceci va effacer vos modifications pour ce titre et rétablir les paroles d'origines du fournisseur.</string>
     <string name="lyrics_editor_export">Exporter au format JSON MLX</string>
-    <string name="lyrics_editor_import">Importer des paroles au format JSON ou LRC</string>
-    <string name="lyrics_editor_import_error">Impossible d'importer les paroles. Utilisez le format JSON MLX v2 ou LRC.</string>
+    <string name="lyrics_editor_import">Importer des fichiers TTML, LRC ou JSON</string>
+    <string name="lyrics_editor_import_error">Impossible d'importer ces paroles. Utilisez les formats TTML, LRC ou MLX v2 JSON.</string>
+    <string name="lyrics_editor_import_paste">Ou collez les paroles</string>
     <string name="lyrics_editor_invalid_timestamp">Horodatage non valide à la ligne %1$d. Utilisez le format [mm:ss.cc]. Le brouillon est sauvegardé en attendant.</string>
     <string name="lyrics_editor_save_error">Impossible de sauvegarder les paroles. Réessayez avant de quitter l'éditeur.</string>
     <string name="lyrics_editor_limit_error">Ces paroles dépassent la taille maximale supportée, veuillez les raccourcir avant de les exporter. Le brouillon est sauvegardé.</string>
@@ -3016,7 +3045,6 @@
     <string name="settings_app_layout_summary">Choisissez la répartition du contenu et du lecteur dans la fenêtre</string>
     <string name="settings_swipe_sensitivity_summary">Réglez la facilité à changer de titre par balayage</string>
     <string name="settings_player_control_summary">Affiche cette commande dans le lecteur</string>
-    <string name="settings_mini_player_control_summary">Affiche cette commande dans le mini-lecteur</string>
     <string name="settings_mini_player_progress_summary">Affiche la barre de progression sous forme de cercle autour de la pochette du mini-lecteur</string>
     <string name="settings_normalization_summary">Équilibre le volume entre chaque titre pour éviter de trop grands écarts</string>
     <string name="settings_loudness_target_summary">Volume cible pour la normalisation audio</string>
@@ -3101,6 +3129,7 @@
     <string name="discord_time_left">%1$s restant</string>
     <string name="discord_position_duration">%1$s / %2$s</string>
     <!-- Raw template tokens are not translated: the same text is inserted into the template. -->
+    <string name="discord_example_playlist_name">Voyage en voiture</string>
     <string name="wrapped">Rétrospective Metrolist</string>
     <string name="wrapped_short">Rétrospective</string>
     <string name="wrapped_cover_heading">Vous avez appuyé sur « Lecture ».</string>
