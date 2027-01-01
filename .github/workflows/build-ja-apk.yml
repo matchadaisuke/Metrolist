@@ -104,6 +104,7 @@ jobs:
           ja = ET.parse(f"{base}/values-ja/strings.xml").getroot()
           ja_names = {e.get("name") for e in ja}
           missing = [e.get("name") for e in en if e.get("translatable") != "false" and e.get("name") not in ja_names]
+          open("/tmp/untranslated-keys.txt", "w").write("\n".join(sorted(missing)))
           print(len(missing))
           PY
           )
@@ -114,6 +115,9 @@ jobs:
               echo ""
               echo "リリース: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag}"
               echo "翻訳の追加は別途判断します。"
+              echo ""
+              echo "キー一覧:"
+              sed 's/^/- `/' /tmp/untranslated-keys.txt | sed 's/$/`/' 
             } > /tmp/untranslated-issue.md
             existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'Untranslated strings in:title' --json number --jq '.[0].number // empty')
             if [ -n "$existing" ]; then
@@ -144,3 +148,17 @@ jobs:
             --prerelease \
             --notes-file /tmp/release-notes.md
           echo "Published $tag with $name"
+
+      - name: Record build failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          body="日本語APKビルドが失敗しました。実行: https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'Build failed in:title' --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "Build failed" --body "$body"
+          fi

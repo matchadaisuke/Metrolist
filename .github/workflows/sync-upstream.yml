@@ -1,8 +1,11 @@
 name: Sync upstream
 
 # Personal fork maintenance: when upstream publishes a new version tag,
-# merge that tag daily-checked, keeping this fork's Japanese localization
-# file as-is, then build and publish a signed APK prerelease.
+# merge that tag (daily check). Conflict policy: Japanese resources and
+# this fork's workflows win; everything else takes upstream. Code
+# conflicts are never silently kept as fork versions. Stale Japanese
+# translations (English changed, Japanese unchanged) are recorded in
+# an issue. Then a signed APK prerelease is built and published.
 # No new tag means no merge and no release. No pull requests are created.
 
 on:
@@ -13,6 +16,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 
 concurrency:
   group: sync-upstream
@@ -28,9 +32,10 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Merge latest upstream tag, keeping Japanese localization
+      - name: Merge latest upstream tag
         env:
           JA_FILE: shared/src/commonMain/composeResources/values-ja/strings.xml
+          EN_FILE: shared/src/commonMain/composeResources/values/strings.xml
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
@@ -48,13 +53,65 @@ jobs:
             echo "Tag $latest_tag is already merged; no release."
             exit 0
           fi
-          cp "$JA_FILE" /tmp/strings-ja.xml
-          git merge -X ours --no-edit "$latest_tag"
-          cp /tmp/strings-ja.xml "$JA_FILE"
-          if ! git diff --quiet -- "$JA_FILE"; then
-            git add "$JA_FILE"
+          # Detect stale translations before merging: English text changed
+          # in the new tag while the Japanese text stays as it was.
+          git show "HEAD:$EN_FILE" > /tmp/en-old.xml
+          git show "$latest_tag:$EN_FILE" > /tmp/en-new.xml
+          python3 - <<'PY' > /tmp/stale-keys.txt
+          import xml.etree.ElementTree as ET
+          def load(path):
+              return {e.get("name"): (e.text or "") for e in ET.parse(path).getroot()}
+          old, new = load("/tmp/en-old.xml"), load("/tmp/en-new.xml")
+          ja = load("shared/src/commonMain/composeResources/values-ja/strings.xml")
+          for key in sorted(new):
+              if key in old and old[key] != new[key] and key in ja:
+                  print(key)
+          PY
+          stale_count=$(wc -l < /tmp/stale-keys.txt)
+          echo "Stale translations: $stale_count" >> "$GITHUB_STEP_SUMMARY"
+          # Save fork-priority files, merge with upstream winning conflicts,
+          # then restore only Japanese resources and fork workflows.
+          mkdir -p /tmp/fork-priority
+          cp "$JA_FILE" /tmp/fork-priority/strings-ja.xml
+          cp .github/workflows/sync-upstream.yml /tmp/fork-priority/
+          cp .github/workflows/build-ja-apk.yml /tmp/fork-priority/
+          git merge -X theirs --no-edit "$latest_tag"
+          cp /tmp/fork-priority/strings-ja.xml "$JA_FILE"
+          cp /tmp/fork-priority/sync-upstream.yml .github/workflows/sync-upstream.yml
+          cp /tmp/fork-priority/build-ja-apk.yml .github/workflows/build-ja-apk.yml
+          if ! git diff --quiet; then
+            git add "$JA_FILE" .github/workflows/sync-upstream.yml .github/workflows/build-ja-apk.yml
             git commit --amend --no-edit
           fi
           git push origin main
+          if [ "$stale_count" -gt 0 ]; then
+            {
+              echo "上流タグ ${latest_tag} で英語原文が変わり、日本語訳が古いままの文字列が ${stale_count} 件あります。"
+              echo ""
+              echo "キー一覧:"
+              sed 's/^/- `/' /tmp/stale-keys.txt | sed 's/$/`/'
+            } > /tmp/stale-issue.md
+            existing=$(GH_TOKEN="$GITHUB_TOKEN" gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'Stale Japanese translations in:title' --json number --jq '.[0].number // empty')
+            if [ -n "$existing" ]; then
+              GH_TOKEN="$GITHUB_TOKEN" gh issue edit "$existing" --repo "$GITHUB_REPOSITORY" --body-file /tmp/stale-issue.md
+              GH_TOKEN="$GITHUB_TOKEN" gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "陳腐化した訳 ${stale_count} 件（上流タグ ${latest_tag}）"
+            else
+              GH_TOKEN="$GITHUB_TOKEN" gh issue create --repo "$GITHUB_REPOSITORY" --title "Stale Japanese translations: ${stale_count}" --body-file /tmp/stale-issue.md
+            fi
+          fi
           echo "Merged $latest_tag; starting Japanese APK release build."
           GH_TOKEN="$GITHUB_TOKEN" gh workflow run build-ja-apk.yml --ref main --repo "$GITHUB_REPOSITORY" -f upstream_tag="$latest_tag"
+
+      - name: Record sync failure
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          body="同期ワークフローが失敗しました。実行: https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          existing=$(GH_TOKEN="$GITHUB_TOKEN" gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'Sync failed in:title' --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            GH_TOKEN="$GITHUB_TOKEN" gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            GH_TOKEN="$GITHUB_TOKEN" gh issue create --repo "$GITHUB_REPOSITORY" --title "Sync failed" --body "$body"
+          fi
