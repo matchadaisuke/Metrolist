@@ -510,7 +510,7 @@
     <string name="layout">レイアウト</string>
     <string name="background">背景</string>
     <string name="progress_bar">プログレスバー</string>
-    <string name="artwork_sources">アートワークのソース</string>
+    <string name="artwork_sources">アートワークの取得元</string>
     <string name="immersive_player">イマーシブプレーヤー</string>
     <string name="immersive_player_description">プレーヤーを展開しているときにシステムバーを非表示にする</string>
     <string name="song_gestures">曲のジェスチャー</string>
@@ -589,7 +589,7 @@
     <string name="lyrics_progressive_blur_description">現在の行を鮮明に保ちながら、端に向かって行を徐々にぼかす</string>
     <string name="lyrics_plus_lighter">明るめ</string>
     <string name="lyrics_plus_lighter_desc">リキッド背景でプラスライター合成を使って歌詞を明るくする</string>
-    <string name="privacy_settings_title">プライバシー</string>
+    <string name="privacy_settings_title">プライバシーとデータ</string>
     <string name="privacy_diagnostics">診断</string>
     <string name="sentry_reporting">クラッシュとパフォーマンスのレポート</string>
     <string name="sentry_reporting_desc">クラッシュ、エラー、パフォーマンスデータ、曲情報などの再生詳細をSentryに送信します。認証情報は削除されます。</string>
@@ -1432,7 +1432,7 @@
     <string name="account_picker_subtitle">このGoogleアカウントには複数のチャンネルがあります。使用するチャンネルを選んでください。</string>
     <string name="statistics">統計</string>
     <string name="save_changes">変更を保存</string>
-    <string name="general">一般</string>
+    <string name="general">全般</string>
     <string name="legacy_shuffle">従来のシャッフル</string>
     <string name="legacy_shuffle_desc">従来のシャッフルでは現在の曲を先頭に置き、再生済みの曲もシャッフルします。オフにすると、今後の曲だけがシャッフルされます。自動ミックスやおすすめとしてマークされた項目は、どちらのモードでも順序が保持されます。</string>
     <string name="persistent_shuffle_title">シャッフル状態を保持</string>
@@ -2384,7 +2384,7 @@
     <string name="video_stats_av_sync">A/V同期（ドリフト）</string>
     <string name="video_stats_render_latency">描画遅延</string>
     <string name="video_stats_color_space">色空間</string>
-    <string name="video_stats_stream_source">ストリームソース</string>
+    <string name="video_stats_stream_source">ストリームの取得元</string>
     <string name="video_stats_media_stream">メディアストリーム</string>
     <string name="video_stats_position_vol">位置 / 音量</string>
     <string name="video_stats_date">日付</string>
@@ -2407,7 +2407,7 @@
     <string name="device_connect_pair_hint">新しい端末をペアリングするには、設定で「連携」を開いてください。</string>
     <string name="device_connect_unshareable_queue">このキューにはローカルファイルが含まれているため、共有できません。</string>
     <string name="canvas_content_order">Canvasコンテンツの順序</string>
-    <string name="canvas_content_order_desc">アニメーションアートワークのソースのうち、最初に試すものを選びます</string>
+    <string name="canvas_content_order_desc">アニメーションアートワークの取得元のうち、最初に試すものを選びます</string>
     <string name="canvas_source_youtube_music_video">YouTubeミュージックビデオ</string>
     <string name="tempo_and_pitch">再生速度と音程</string>
     <string name="playback_pitch">音程（半音）</string>
