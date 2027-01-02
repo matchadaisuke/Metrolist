@@ -280,7 +280,7 @@
     <string name="youtube_video_canvas">YouTube動画Canvas</string>
     <string name="play_music_videos">ミュージックビデオを再生</string>
     <string name="player_canvas_desc">利用可能な場合、展開表示のプレーヤーの背景でSpotifyとYouTube Canvasの動画を再生します。ストレージとモバイルデータ通信量を多く消費します。</string>
-    <string name="enable_animated_covers">動くカバー画像</string>
+    <string name="enable_animated_covers">動くジャケット</string>
     <string name="disable_animated_artwork_on_mobile_data">モバイルデータ通信時にアニメーションアートワークを無効化</string>
     <string name="disable_animated_artwork_on_mobile_data_desc">モバイルデータ通信時は、アニメーションがキャッシュされている場合でも静止画を表示します。</string>
     <string name="enable_animated_covers_desc">利用可能な場合、SpotifyとApple Musicのアニメーションカバーを表示します。ストレージとモバイルデータの使用量が増えます。</string>
@@ -630,7 +630,7 @@
     <string name="android_auto_voice_search_name_conflict_desc">曲名とアーティスト名の両方に一致する名前で、曲を再生するかアーティストの曲を再生するかを選択します。</string>
     <string name="android_auto_voice_search_prefer_song">曲を優先</string>
     <string name="android_auto_voice_search_prefer_artist">アーティストを優先</string>
-    <string name="my_top_100">よく聴いた100曲</string>
+    <string name="my_top_100">トップソング100</string>
     <string name="uploaded_playlist_name">アップロード済み</string>
     <string name="prompt_continue_playback">再生を続ける前に確認</string>
     <string name="resume_on_open_title">閉じたときに音楽が再生中だった場合</string>
@@ -728,8 +728,8 @@
     <string name="listenbrainz_user_token">ユーザートークン</string>
     <string name="fetched_lyrics">取得済みの歌詞</string>
     <string name="clear_fetched_lyrics">取得済みの歌詞を削除</string>
-    <string name="clear_fetched_lyrics_description">現在のプロバイダーから歌詞を再取得します。自分で追加した歌詞、曲に選択した歌詞、歌詞のオフセットはそのまま残ります。</string>
-    <string name="clear_fetched_lyrics_confirm">プロバイダーから取得した歌詞をすべて削除しますか？各曲を次に再生したときに再取得されます。</string>
+    <string name="clear_fetched_lyrics_description">現在の提供元から歌詞を再取得します。自分で追加した歌詞、曲に選択した歌詞、歌詞のオフセットはそのまま残ります。</string>
+    <string name="clear_fetched_lyrics_confirm">提供元から取得した歌詞をすべて削除しますか？各曲を次に再生したときに再取得されます。</string>
     <string name="updates_install_method">アップデートをインストールする方法</string>
     <string name="updates_install_method_desc">RootとShizukuでは、確認なしでアップデートをインストールできます。</string>
     <string name="updates_install_method_system">Androidパッケージインストーラー</string>
@@ -858,7 +858,7 @@
     <string name="lyrics_timing_unsynced">同期なし</string>
     <string name="lyrics_timing_line_synced">行単位で同期</string>
     <string name="lyrics_timing_word_synced">音節単位で同期</string>
-    <string name="lyrics_providers_loading">歌詞プロバイダーを検索中…</string>
+    <string name="lyrics_providers_loading">歌詞提供元を検索中…</string>
     <string name="use_rounded_rect_play_button">角丸長方形の再生ボタン</string>
     <string name="monochrome_player_controls">白黒の再生ボタン</string>
     <string name="monochrome_player_controls_description">テーマカラーの代わりに、ダークモードでは白、ライトモードでは黒のボタンを使います。</string>
@@ -967,7 +967,7 @@
     <string name="ai_prompt">プロンプト</string>
     <string name="ai_prompt_line_count_description">任意です。プロンプトに入力行数を正確に含めるには{lineCount}を使ってください。</string>
     <string name="ai_provider_group_gateways">ゲートウェイ</string>
-    <string name="ai_provider_group_direct">直接接続プロバイダー</string>
+    <string name="ai_provider_group_direct">直接接続の提供元</string>
     <string name="ai_provider_group_custom">カスタムエンドポイント</string>
     <string name="ai_provider_group_services">翻訳サービス</string>
     <string name="ai_connection">接続</string>
@@ -985,7 +985,7 @@
     <string name="ai_model_load_failed">モデルを読み込めませんでした</string>
     <string name="ai_model_api_key_needed">モデルリストを読み込むにはAPIキーを追加してください</string>
     <string name="ai_model_none_found">検索に一致するモデルはありません</string>
-    <string name="ai_provider_default">プロバイダーのデフォルト</string>
+    <string name="ai_provider_default">提供元の初期設定</string>
     <string name="ai_provider_compatible">%1$s互換</string>
     <string name="ai_provider_keyless">%1$s（キー不要）</string>
     <string name="openrouter_auth_instruction">ブラウザでOpenRouterに表示された認証コードを貼り付けてください。</string>
@@ -1031,7 +1031,7 @@
     <string name="liquid">リキッド</string>
     <string name="browse">探索</string>
     <string name="cached_audio">キャッシュ済み音声</string>
-    <string name="choose_lyrics">歌詞プロバイダーを選択</string>
+    <string name="choose_lyrics">歌詞提供元を選択</string>
     <string name="clear_recent_from_searches_question">最近の検索の曲を削除しますか？</string>
     <string name="clear_recent_searches_question">最近の検索を削除しますか？</string>
     <string name="clear_recognition_history_description">認識された曲はすべてこの端末から削除されます。</string>
@@ -1745,7 +1745,7 @@
     </plurals>
     <string name="listen_together_no_blocked_users">ブロックしたユーザーはいません</string>
     <string name="unblock">ブロック解除</string>
-    <string name="ai_provider">プロバイダー</string>
+    <string name="ai_provider">提供元</string>
     <string name="ai_base_url">ベースURL</string>
     <string name="ai_translation_model">翻訳モデル</string>
     <string name="ai_target_language">翻訳先の言語</string>
@@ -2115,7 +2115,7 @@
     <string name="lyrics_menu">歌詞メニュー</string>
     <string name="make_available_offline">オフラインで再生できるようにする</string>
     <string name="media_details">メディアの詳細</string>
-    <string name="no_provider_results_found">プロバイダーの結果が見つかりませんでした</string>
+    <string name="no_provider_results_found">提供元の結果が見つかりませんでした</string>
     <string name="remove_from_playlist">プレイリストから削除</string>
     <string name="remove_from_saved_podcasts">保存済みポッドキャストから削除</string>
     <string name="romanize_track">曲名をローマ字表記にする</string>
@@ -2177,7 +2177,7 @@
     <string name="liked_songs_subtitle">お気に入りの曲</string>
     <string name="liked_songs_empty">高く評価した曲はありません</string>
     <string name="liked_songs_empty_hint">高く評価した曲がここに表示されます。\n曲のハートアイコンをタップすると、高く評価した曲に追加されます。</string>
-    <string name="top_playlist_title">よく聴いた100曲</string>
+    <string name="top_playlist_title">トップソング100</string>
     <string name="top_playlist_subtitle">再生履歴に基づく</string>
     <string name="top_playlist_empty">まだ曲がありません</string>
     <string name="top_playlist_empty_hint">曲を再生してトップ100を作成しましょう。</string>
@@ -2411,7 +2411,7 @@
     <string name="canvas_source_youtube_music_video">YouTubeミュージックビデオ</string>
     <string name="tempo_and_pitch">再生速度と音程</string>
     <string name="playback_pitch">音程（半音）</string>
-    <string name="varispeed">速度変更</string>
+    <string name="varispeed">速度調整</string>
     <string name="varispeed_description">テープのような早送り・スロー再生になるよう、音程を再生速度に合わせます</string>
     <string name="audio_track_playback_params">ハードウェア音声処理</string>
     <string name="audio_track_playback_params_description">再生速度の変更にはAndroidのAudioTrackを使用します。音程を変更する場合は、自動的にソフトウェア処理に切り替わります。この設定を適用するにはアプリの再起動が必要です。</string>
