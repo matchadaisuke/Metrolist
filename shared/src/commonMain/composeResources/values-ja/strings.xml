@@ -49,7 +49,7 @@
     <string name="filter_downloaded">ダウンロード済み</string>
     <string name="filter_all">すべて</string>
     <string name="filter_videos">動画</string>
-    <string name="filter_community_playlists">コミュニティのプレイリスト</string>
+    <string name="filter_community_playlists">コミュニティプレイリスト</string>
     <string name="filter_featured_playlists">注目のプレイリスト</string>
     <string name="other_versions">他のバージョン</string>
     <string name="liked_songs">高く評価した曲</string>
@@ -185,7 +185,7 @@
     <string name="error_unknown">不明なエラー</string>
     <string name="external_activity_unavailable">この操作を実行できるアプリが見つからないか、アクセスが拒否されました。</string>
     <string name="action_like">高評価</string>
-    <string name="repeat_mode_off">リピートオフ</string>
+    <string name="repeat_mode_off">リピート: オフ</string>
     <string name="repeat_mode_one">1曲リピート</string>
     <string name="repeat_mode_all">全曲リピート</string>
     <string name="up_next">次に再生</string>
@@ -197,7 +197,7 @@
     <string name="suggested_tracks">おすすめ</string>
     <string name="playback_notification_channel_name">再生</string>
     <string name="settings">設定</string>
-    <string name="theme_mode">テーマモード</string>
+    <string name="theme_mode">テーマ</string>
     <string name="pure_black">ピュアブラック</string>
     <string name="lyrics_provided_by">歌詞提供: %1$s</string>
     <string name="lyrics_curated_by">（提出者: %1$s）</string>
@@ -280,7 +280,7 @@
     <string name="youtube_video_canvas">YouTube動画Canvas</string>
     <string name="play_music_videos">ミュージックビデオを再生</string>
     <string name="player_canvas_desc">利用可能な場合、展開表示のプレーヤーの背景でSpotifyとYouTube Canvasの動画を再生します。ストレージとモバイルデータ通信量を多く消費します。</string>
-    <string name="enable_animated_covers">アニメーションカバー</string>
+    <string name="enable_animated_covers">動くカバー画像</string>
     <string name="disable_animated_artwork_on_mobile_data">モバイルデータ通信時にアニメーションアートワークを無効化</string>
     <string name="disable_animated_artwork_on_mobile_data_desc">モバイルデータ通信時は、アニメーションがキャッシュされている場合でも静止画を表示します。</string>
     <string name="enable_animated_covers_desc">利用可能な場合、SpotifyとApple Musicのアニメーションカバーを表示します。ストレージとモバイルデータの使用量が増えます。</string>
@@ -353,7 +353,7 @@
     <string name="support_prompt_never_show">二度と表示しない</string>
     <string name="credits_license_name">ライセンス</string>
     <string name="credits_license_desc">MetrolistはGPL-3.0ライセンスで提供されています。</string>
-    <string name="credits_collaborators_section">コラボレーター</string>
+    <string name="credits_collaborators_section">共同制作者</string>
     <string name="credits_leads_section">リード</string>
     <string name="credits_creator_section">クリエイター</string>
     <string name="devmode_already_active">開発者モードはすでに有効です。</string>
@@ -394,7 +394,7 @@
     <string name="device_connect_peer_details">%1$s\n%2$s</string>
     <string name="listen_together_server_label">%1$s · %2$s</string>
     <string name="integrations">連携サービス</string>
-    <string name="settings_interface">インターフェース</string>
+    <string name="settings_interface">画面</string>
     <string name="settings_playback">再生</string>
     <string name="settings_player_audio_description">音声、トランジション、キュー</string>
     <string name="settings_sound">サウンド</string>
@@ -444,12 +444,12 @@
     <string name="matugen_colors">Matugenの色</string>
     <string name="matugen_colors_description">Matugenが~/.config/metrolist/matugen.propertiesに書き込む壁紙パレットを使用</string>
     <string name="theme_palette_content">コンテンツ</string>
-    <string name="theme_palette_dynamic">ダイナミック</string>
+    <string name="theme_palette_dynamic">自動</string>
     <string name="theme_palette_style">パレットスタイル</string>
-    <string name="theme_palette_tonal_spot">トーナルスポット</string>
+    <string name="theme_palette_tonal_spot">色合い重視</string>
     <string name="theme_palette_vibrant">バイブラント</string>
     <string name="theme_palette_rainbow">レインボー</string>
-    <string name="theme_palette_fruit_salad">フルーツサラダ</string>
+    <string name="theme_palette_fruit_salad">カラフル</string>
     <string name="theme_palette_monochrome">モノクロ</string>
     <string name="theme_palette_neutral">ニュートラル</string>
     <string name="app_icon_original">オリジナル</string>
@@ -492,7 +492,7 @@
     <string name="app_font_system">システムのデフォルト</string>
     <string name="app_font_applied">%1$sを使用中</string>
     <string name="app_font_invalid">そのフォントは使用できません。20 MB未満の有効なTTFまたはOTFファイルを選択してください。</string>
-    <string name="app_font_downloads">フォントのクイックダウンロード</string>
+    <string name="app_font_downloads">フォントをすばやくダウンロード</string>
     <string name="app_font_checking">インストール済みフォントを確認中…</string>
     <string name="app_font_reset">フォントをリセット</string>
     <string name="app_font_reset_description">システムフォントを使用し、インポートしたフォントを削除</string>
@@ -511,7 +511,7 @@
     <string name="background">背景</string>
     <string name="progress_bar">プログレスバー</string>
     <string name="artwork_sources">アートワークの取得元</string>
-    <string name="immersive_player">イマーシブプレーヤー</string>
+    <string name="immersive_player">没入型プレーヤー</string>
     <string name="immersive_player_description">プレーヤーを展開しているときにシステムバーを非表示にする</string>
     <string name="song_gestures">曲のジェスチャー</string>
     <string name="appearance_enable_swipe_to_change_track">アートワークをスワイプして曲を変更</string>
@@ -526,11 +526,11 @@
     <string name="appearance_show_library_tab">ライブラリタブ</string>
     <string name="mysterious_fourth_tab">謎の4つ目のタブ</string>
     <string name="mysterious_fourth_tab_description">ホーム、検索、ライブラリは非表示になっています。アカウントメニューを開き、設定から再び表示してください。</string>
-    <string name="appearance_slim_bottom_nav">スリムな下部ナビゲーションバー</string>
+    <string name="appearance_slim_bottom_nav">細い下部バー</string>
     <string name="appearance_slim_bottom_nav_description">ナビゲーションバーのラベルを非表示</string>
-    <string name="appearance_floating_bottom_nav">フローティングナビゲーションバー</string>
+    <string name="appearance_floating_bottom_nav">浮動ナビゲーションバー</string>
     <string name="appearance_floating_bottom_nav_description">システムナビゲーション領域の上にフローティングバーを表示します。ホーム、ライブラリ、独立した検索ボタンがあります。</string>
-    <string name="appearance_floating_top_bar">フローティングトップバー</string>
+    <string name="appearance_floating_top_bar">浮動トップバー</string>
     <string name="appearance_floating_top_bar_description">トップバーを、画面上部に固定されたバーではなく、独立したフローティングの丸いボタンとして表示します。</string>
     <string name="appearance_swipe_song_gesture">曲のスワイプジェスチャー</string>
     <string name="appearance_swipe_song_gesture_description">曲を左にスワイプしてキューに追加、右にスワイプして次に再生</string>
@@ -594,7 +594,7 @@
     <string name="sentry_reporting">クラッシュとパフォーマンスのレポート</string>
     <string name="sentry_reporting_desc">クラッシュ、エラー、パフォーマンスデータ、曲情報などの再生詳細をSentryに送信します。認証情報は削除されます。</string>
     <string name="history_duration_desc">再生履歴に保存するまでの最小再生時間</string>
-    <string name="privacy_blocklists">ブロックリスト</string>
+    <string name="privacy_blocklists">ブロック一覧</string>
     <string name="blocked_songs">ブロックした曲</string>
     <string name="blocked_songs_desc">低評価した曲やブロックした曲を復元</string>
     <string name="blocked_songs_empty">ブロックした曲はありません</string>
@@ -756,7 +756,7 @@
     <string name="teal_enable_description">再生した曲をteal.fm用にAtmosphereアカウントに保存</string>
     <string name="teal_now_playing_description">再生中の曲をteal.fmに表示</string>
     <string name="teal_connect_account">Atmosphereアカウントを接続</string>
-    <string name="teal_connect_description">ハンドルとアプリパスワードでログイン</string>
+    <string name="teal_connect_description">ハンドル名とアプリパスワードでログイン</string>
     <string name="teal_connect_title">teal.fmを接続</string>
     <string name="teal_handle">ハンドル</string>
     <string name="teal_app_password">アプリパスワード</string>
@@ -776,7 +776,7 @@
     <string name="restore_stage_restarting_app">アプリを再起動中</string>
     <string name="widget_playlists_description">ミニプレーヤー操作付きのプレイリストショートカット</string>
     <string name="choose_something_below">以下から選択</string>
-    <string name="content_filters_filtering">フィルタリング</string>
+    <string name="content_filters_filtering">絞り込み</string>
     <string name="hide_video_songs">動画の曲を非表示</string>
     <string name="hide_video_songs_desc">検索とプレイリストで曲の動画バージョンを非表示</string>
     <string name="hide_non_musical_videos">音楽以外の動画を非表示</string>
@@ -806,7 +806,7 @@
     <string name="listen_together_now_playing">みんなで再生中</string>
     <string name="listen_together_create_room_title">ルームを作成</string>
     <string name="listen_together_username_required">ユーザー名が必要です</string>
-    <string name="listen_together_lobby_code">ロビーコード</string>
+    <string name="listen_together_lobby_code">待合コード</string>
     <string name="listen_together_settings_description">サーバーとユーザー名を設定</string>
     <string name="listen_together_copy_link">リンクをコピー</string>
     <string name="listen_together_copy_code">コードをコピー</string>
@@ -860,7 +860,7 @@
     <string name="lyrics_timing_word_synced">音節単位で同期</string>
     <string name="lyrics_providers_loading">歌詞プロバイダーを検索中…</string>
     <string name="use_rounded_rect_play_button">角丸長方形の再生ボタン</string>
-    <string name="monochrome_player_controls">モノクロのプレーヤーコントロール</string>
+    <string name="monochrome_player_controls">白黒の再生ボタン</string>
     <string name="monochrome_player_controls_description">テーマカラーの代わりに、ダークモードでは白、ライトモードでは黒のボタンを使います。</string>
     <string name="player_actions_at_bottom">プレーヤーの操作ボタンを下部に配置</string>
     <string name="player_actions_at_bottom_description">閉じる、キャスト、動画のボタンを下部の操作エリアに移動して、親指で届きやすくします。</string>
@@ -1144,7 +1144,7 @@
     <string name="loading">読み込み中…</string>
     <string name="local">ローカル</string>
     <string name="local_file">ローカルファイル</string>
-    <string name="lock_queue">キューをロック</string>
+    <string name="lock_queue">キューを固定</string>
     <string name="login_failed_with_error">ログインに失敗しました: %1$s</string>
     <string name="lyrics_romanization_detect_cyrillic_per_line">行ごとにキリル文字を検出</string>
     <string name="lyrics_romanization_detect_cyrillic_per_line_description">複数のキリル文字言語が混ざる曲に便利です</string>
@@ -1262,7 +1262,7 @@
     <string name="song_updated">曲を更新しました</string>
     <string name="source">取得元</string>
     <string name="start_typing_to_search_music">曲名などを入力して検索</string>
-    <string name="statistics_activity">アクティビティ</string>
+    <string name="statistics_activity">活動</string>
     <string name="statistics_duration_hours_minutes">%1$d時間%2$d分</string>
     <string name="statistics_duration_minutes">%1$d分</string>
     <string name="statistics_lifetime">全期間</string>
@@ -1287,7 +1287,7 @@
     <string name="suggested_to_host">ホストに提案済み</string>
     <string name="suggestions">おすすめ</string>
     <string name="title">タイトル</string>
-    <string name="token_login">トークンログイン</string>
+    <string name="token_login">トークンでログイン</string>
     <string name="top_results">主な検索結果</string>
     <string name="total_listening">合計再生時間</string>
     <string name="total_time_listening">合計再生時間</string>
@@ -1523,9 +1523,9 @@
     <string name="mixing_preset_wave">ウェーブ</string>
     <string name="mixing_preset_melt">メルト</string>
     <string name="mixing_preset_slam">スラム</string>
-    <string name="mixing_preset_dissolve">ディゾルブ</string>
+    <string name="mixing_preset_dissolve">溶け合う</string>
     <string name="mixing_preset_surge">サージ</string>
-    <string name="mixing_preset_afterglow">アフターグロー</string>
+    <string name="mixing_preset_afterglow">余韻</string>
     <string name="mixing_preset_none">トランジションなし</string>
     <string name="mixing_ingredient_volume">音量</string>
     <string name="mixing_ingredient_eq">EQ</string>
@@ -1533,7 +1533,7 @@
     <string name="mixing_ingredient_effects">エフェクト</string>
     <string name="mixing_style_none">なし</string>
     <string name="mixing_style_volume_6">なめらかなクロスフェード</string>
-    <string name="mixing_style_volume_7">オーバーラップ</string>
+    <string name="mixing_style_volume_7">重なり</string>
     <string name="mixing_style_volume_5">フェードイン・フェードアウト</string>
     <string name="mixing_style_volume_10">カットイン・フェードアウト</string>
     <string name="mixing_style_volume_9">フェードイン・カットアウト</string>
@@ -1575,7 +1575,7 @@
     <string name="mixing_analyzing">解析中…</string>
     <string name="mixing_wait_wifi">Wi-Fi接続待ち</string>
     <string name="mixing_wait_cool">冷却待ち</string>
-    <string name="mixing_transition_title">トランジション</string>
+    <string name="mixing_transition_title">つなぎ方</string>
     <string name="mixing_time_position">%1$s\u2003%2$d小節目 %3$d拍目</string>
     <string name="mixing_move_back_beat">1拍戻す</string>
     <string name="mixing_move_forward_beat">1拍進める</string>
@@ -1837,7 +1837,7 @@
     <string name="account_login_with_token">トークンでログイン</string>
     <string name="account_login_with_token_hint">タップしてトークンを表示または編集</string>
     <string name="account_downloading_update">v%1$sをダウンロード中</string>
-    <string name="account_downloading_nightly_update">ナイトリーアップデートをダウンロード中</string>
+    <string name="account_downloading_nightly_update">ナイトリービルドをダウンロード中</string>
     <string name="account_update_available">v%1$sが利用可能</string>
     <string name="account_nightly_update_available">新しいナイトリービルドが利用可能</string>
     <string name="cd_playback_position">再生位置</string>
@@ -2100,7 +2100,7 @@
     <string name="shortcut_open_search">検索を開く</string>
     <string name="shortcut_toggle_lyrics">歌詞パネル / ドロワーのオン/オフ</string>
     <string name="shortcut_toggle_queue">キューパネル / ドロワーのオン/オフ</string>
-    <string name="shortcut_toggle_device_connect">Device Connectパネルのオン/オフ</string>
+    <string name="shortcut_toggle_device_connect">端末接続パネルのオン/オフ</string>
     <string name="shortcut_open_settings">設定を開く</string>
     <string name="shortcut_toggle_shortcuts">ショートカット一覧のオン/オフ</string>
     <string name="shortcut_developer_log">開発者ログビューアー</string>
@@ -2121,7 +2121,7 @@
     <string name="romanize_track">曲名をローマ字表記にする</string>
     <string name="save_podcast">ポッドキャストを保存</string>
     <string name="select_to_cancel">選択してキャンセル</string>
-    <string name="show_interval_indicator">インターバルインジケーター</string>
+    <string name="show_interval_indicator">区間表示</string>
     <string name="show_lyrics">歌詞を表示</string>
     <string name="show_queue">キューを表示</string>
     <string name="sleep_label">スリープ</string>
@@ -2371,7 +2371,7 @@
     <string name="video_viewer">動画ビューアー</string>
     <string name="subtitles">字幕</string>
     <string name="open_miniplayer">ミニプレーヤーを開く</string>
-    <string name="active">アクティブ</string>
+    <string name="active">有効</string>
     <string name="video_stats_video_id_cpn">動画ID / CPN</string>
     <string name="video_stats_na">N/A</string>
     <string name="video_stats_close">[x]</string>
@@ -2380,7 +2380,7 @@
     <string name="video_stats_container_format">コンテナ形式</string>
     <string name="video_stats_resolution">解像度</string>
     <string name="video_stats_current_fps">現在のFPS</string>
-    <string name="video_stats_dropped_frames">ドロップフレーム</string>
+    <string name="video_stats_dropped_frames">コマ落ち</string>
     <string name="video_stats_av_sync">A/V同期（ドリフト）</string>
     <string name="video_stats_render_latency">描画遅延</string>
     <string name="video_stats_color_space">色空間</string>
@@ -2411,7 +2411,7 @@
     <string name="canvas_source_youtube_music_video">YouTubeミュージックビデオ</string>
     <string name="tempo_and_pitch">再生速度と音程</string>
     <string name="playback_pitch">音程（半音）</string>
-    <string name="varispeed">バリスピード</string>
+    <string name="varispeed">速度変更</string>
     <string name="varispeed_description">テープのような早送り・スロー再生になるよう、音程を再生速度に合わせます</string>
     <string name="audio_track_playback_params">ハードウェア音声処理</string>
     <string name="audio_track_playback_params_description">再生速度の変更にはAndroidのAudioTrackを使用します。音程を変更する場合は、自動的にソフトウェア処理に切り替わります。この設定を適用するにはアプリの再起動が必要です。</string>
@@ -2420,7 +2420,7 @@
     <string name="customize_colors">色をカスタマイズ</string>
     <string name="background_color">背景色</string>
     <string name="text_color">文字色</string>
-    <string name="secondary_text_color">セカンダリテキストの色</string>
+    <string name="secondary_text_color">補助テキストの色</string>
     <string name="lyrics_share_artwork_failed">アートワークを読み込めませんでした。単色の背景でも共有できます。</string>
     <string name="lyrics_share_failed">画像を作成または書き出せませんでした。もう一度お試しください。</string>
     <string name="lyrics_share_story_style">画像をカスタマイズ</string>
@@ -2470,7 +2470,7 @@
     <string name="lyrics_share_limit">最大%1$d行まで選択できます。</string>
     <string name="lyrics_share_selected_count">%1$d / %2$d件選択中</string>
     <string name="lyrics_share_text_size">文字サイズ: %1$d%</string>
-    <string name="lyrics_share_content_scale">コンテンツのスケール: %1$d%</string>
+    <string name="lyrics_share_content_scale">表示の大きさ: %1$d%</string>
     <string name="lyrics_share_auto_fit">自動フィットに戻す</string>
     <string name="lyrics_share_scroll_options">プレビューの下へスクロールして画像をカスタマイズしてください。</string>
     <string name="connected_devices">接続済みのデバイス</string>
@@ -2489,7 +2489,7 @@
     <string name="play_music_videos_description">動画のある曲では動画を表示します（データ通信量が増えます）</string>
     <string name="cast_description">同じWi-Fiに接続したテレビ、Chromecast、Sonosスピーカーで音楽を再生します</string>
     <string name="settings_cast_title">キャスト</string>
-    <string name="cast_volume_step">キャスト音量ステップ</string>
+    <string name="cast_volume_step">キャスト音量の刻み</string>
     <string name="cast_volume_step_description">キャスト中にスマートフォンの音量ボタンを1回押したときに、スピーカーやテレビの音量がどれだけ変わるか</string>
     <string name="statistics_chart_listens">再生回数</string>
     <string name="statistics_chart_less">少ない</string>
@@ -2837,7 +2837,7 @@
     <string name="play_alongside_other_apps_description">他のアプリが音声を再生したりマイクを使用したりしても、音楽の再生を続けます。Metrolistは、音を出すために必要な車載環境を除き、オーディオフォーカスを要求しません。</string>
     <string name="error_audio_output_unavailable">オーディオ出力が利用できません。システムのオーディオ設定を確認して、もう一度再生してください。</string>
     <string name="playlist_removed_from_youtube">このプレイリストはYouTube Musicでは利用できなくなったため、ライブラリから削除されました。ダウンロードした曲は引き続き利用できます。</string>
-    <string name="mini_player_cookie_artwork">クッキー型のアートワーク</string>
+    <string name="mini_player_cookie_artwork">クッキー形の画像</string>
     <string name="mini_player_shape_motion">再生中にクッキー型のアートワークを回転</string>
     <string name="mini_player_progress_overlay">カバー周囲の進行サークル</string>
     <string name="mini_player_artwork_playback">アートワークをタップして再生／一時停止</string>
@@ -3081,11 +3081,11 @@
     <string name="car_lights_zones_section">ゾーン</string>
     <string name="car_lights_zone_central">センターコンソール</string>
     <string name="car_lights_zone_doors">ドア</string>
-    <string name="car_lights_zone_rear">リアとトランク</string>
+    <string name="car_lights_zone_rear">後部とトランク</string>
     <string name="car_lights_role_off">オフ（変更しない）</string>
-    <string name="car_lights_role_primary">プライマリ</string>
-    <string name="car_lights_role_secondary">セカンダリ</string>
-    <string name="car_lights_role_tertiary">ターシャリ</string>
+    <string name="car_lights_role_primary">主</string>
+    <string name="car_lights_role_secondary">副</string>
+    <string name="car_lights_role_tertiary">第三</string>
     <string name="car_lights_roles_section">テーマカラー</string>
     <string name="car_lights_vivid">鮮やかな色</string>
     <string name="car_lights_vivid_description">LEDで淡いテーマカラーの彩度を上げる</string>
